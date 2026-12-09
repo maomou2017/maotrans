@@ -2,8 +2,8 @@
   "name": "MOATRANS — Transferts & Paiements Panafricains",
   "short_name": "MOATRANS",
   "description": "Application financière panafricaine tout-en-un dans les 54 pays d'Afrique à frais fixes de 1,5 %.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#ffffff",
@@ -12,13 +12,13 @@
   "categories": ["finance", "utilities"],
   "icons": [
     {
-      "src": "/icons/icon-192.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/icon-512.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"

@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOATRANS — Transférez, payez et gérez votre argent dans les 54 pays d'Afrique</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              dark: '#0F172A',
+              slate: '#1E293B',
+              emerald: '#10B981',
+              emeraldDark: '#059669',
+              teal: '#14B8A6',
+            }
+          },
+          boxShadow: {
+            'phone': '0 25px 60px -15px rgba(15, 23, 42, 0.35), 0 0 0 1px rgba(15, 23, 42, 0.08)',
+            'soft': '0 10px 40px -10px rgba(15, 23, 42, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .phone-scroll::-webkit-scrollbar { width: 4px; }
+    .phone-scroll::-webkit-scrollbar-track { background: transparent; }
+    .phone-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float { animation: floatSlow 4s ease-in-out infinite; }
+    .gradient-mesh {
+      background-color: #F8FAFC;
+      background-image:
+        radial-gradient(at 85% 15%, rgba(16, 185, 129, 0.14) 0px, transparent 50%),
+        radial-gradient(at 15% 25%, rgba(20, 184, 166, 0.10) 0px, transparent 50%);
+    }
+    select.scroll-picker-box {
+      color: #0F172A !important;
+      background-color: #FFFFFF !important;
+      max-height: 7.5rem;
+      overflow-y: auto;
+    }
+    select.scroll-picker-box option {
+      color: #0F172A !important;
+      background-color: #FFFFFF !important;
+      padding: 6px 10px;
+    }
+    select.scroll-picker-box option:checked {
+      color: #064E3B !important;
+      background-color: #D1FAE5 !important;
+      font-weight: 700;
+    }
+    .custom-scroll-list::-webkit-scrollbar { width: 6px; }
+    .custom-scroll-list::-webkit-scrollbar-track { background: #F1F5F9; border-radius: 9999px; }
+    .custom-scroll-list::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 9999px; }
+    .custom-scroll-list::-webkit-scrollbar-thumb:hover { background: #10B981; }
+  </style>
+</head>
+<body class="font-sans text-slate-900 bg-white antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- ==================== NOTIFICATIONS (TOAST) ==================== -->
+  <div id="toast-container" class="fixed top-24 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== BOUTON FLOTTANT ASSISTANCE WHATSAPP ==================== -->
+  <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+    <div id="whatsapp-float-menu" class="hidden mb-3 w-72 bg-white rounded-3xl shadow-2xl border border-slate-100 p-4 transition-all">
+      <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="text-xs font-extrabold text-slate-900">Assistance WhatsApp</span>
+        </div>
+        <button onclick="toggleWhatsAppMenu()" class="text-slate-400 hover:text-slate-700 text-xs font-bold p-1" aria-label="Fermer">✕</button>
+      </div>
+      <p class="text-[11px] text-slate-500 mb-3">Choisissez votre bureau régional pour discuter avec un conseiller :</p>
+      <div class="space-y-2">
+        <a href="https://wa.me/224666053182" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-2xl bg-emerald-50/70 hover:bg-emerald-100 border border-emerald-200/70 transition-colors group">
+          <div class="flex items-center gap-2.5">
+            <span class="text-lg">🇬🇳</span>
+            <div>
+              <div class="text-xs font-bold text-slate-900">Support Guinée</div>
+              <div class="text-[11px] font-semibold text-emerald-700">+224 666 05 31 82</div>
+            </div>
+          </div>
+          <span class="text-emerald-600 font-bold text-xs group-hover:translate-x-0.5 transition-transform">→</span>
+        </a>
+        <a href="https://wa.me/2250500244413" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-2xl bg-emerald-50/70 hover:bg-emerald-100 border border-emerald-200/70 transition-colors group">
+          <div class="flex items-center gap-2.5">
+            <span class="text-lg">🇨🇮</span>
+            <div>
+              <div class="text-xs font-bold text-slate-900">Support Côte d'Ivoire</div>
+              <div class="text-[11px] font-semibold text-emerald-700">+225 05 00 24 44 13</div>
+            </div>
+          </div>
+          <span class="text-emerald-600 font-bold text-xs group-hover:translate-x-0.5 transition-transform">→</span>
+        </a>
+        <a href="mailto:maotransfertmoney@gmail.com" class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200/70 transition-colors">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-base">✉️</span>
+            <div class="truncate">
+              <div class="text-xs font-bold text-slate-800">Envoyer un e-mail</div>
+              <div class="text-[10px] text-slate-500 truncate">maotransfertmoney@gmail.com</div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <button onclick="toggleWhatsAppMenu()" class="flex items-center gap-2.5 px-4 py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full shadow-xl shadow-emerald-500/30 transition-all hover:scale-105" aria-label="Service Client WhatsApp">
+      <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+      </svg>
+      <span class="text-xs sm:text-sm font-extrabold pr-1">Service Client</span>
+    </button>
+  </div>
+
+  <!-- ==================== 1. HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-md shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+            </svg>
+          </div>
+          <span class="text-2xl font-extrabold tracking-tight text-slate-900">MOA<span class="text-emerald-500">TRANS</span></span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+          <a href="#simulateur" class="hover:text-emerald-600 transition-colors">Simulateur 54 Pays</a>
+          <a href="#pays-eligibles" class="hover:text-emerald-600 transition-colors">Pays Éligibles (54)</a>
+          <a href="#comptes-versement" class="hover:text-emerald-600 transition-colors">Comptes Officiels</a>
+          <a href="#support" class="hover:text-emerald-600 transition-colors">Service Client</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-3">
+          <button onclick="openDownloadModal()" class="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:text-slate-900 rounded-xl hover:bg-slate-100 transition-colors">Télécharger l'app</button>
+          <button onclick="openAccountModal()" class="px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 hover:bg-emerald-600 rounded-xl shadow-sm transition-all duration-200">Ouvrir un compte</button>
+        </div>
+
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100" aria-label="Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-100 px-4 pt-2 pb-6 space-y-3">
+      <a href="#simulateur" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">Simulateur 54 Pays</a>
+      <a href="#pays-eligibles" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">Les 54 Pays Éligibles</a>
+      <a href="#comptes-versement" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">Comptes de Versement</a>
+      <a href="#support" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-base font-medium text-emerald-600 hover:bg-emerald-50">Service Client</a>
+      <div class="pt-3 border-t border-slate-100 flex flex-col gap-2.5">
+        <button onclick="toggleMobileMenu(); openDownloadModal();" class="w-full py-3 text-center text-sm font-semibold text-slate-800 bg-slate-100 rounded-xl">Télécharger l'app</button>
+        <button onclick="toggleMobileMenu(); openAccountModal();" class="w-full py-3 text-center text-sm font-semibold text-white bg-emerald-500 rounded-xl">Ouvrir un compte gratuit</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO + SMARTPHONE ==================== -->
+  <section class="gradient-mesh pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+        <div class="lg:col-span-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs sm:text-sm font-semibold mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Couverture panafricaine : les 54 pays d'Afrique 🌍
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-slate-900 tracking-tight leading-[1.12] mb-6">
+            Transférez et payez partout en Afrique avec <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-teal-600">MOATRANS</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl text-slate-600 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+            L'application financière panafricaine tout-en-un. Envoyez de l'argent vers les <strong class="text-slate-900">54 pays d'Afrique</strong> (UEMOA, CEMAC, Guinée, Maghreb, Afrique de l'Est et Australe) à frais fixes de <span class="text-emerald-600 font-bold">1,5 %</span>.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+            <button onclick="openDownloadModal('iOS')" class="w-full sm:w-auto flex items-center justify-center gap-3 px-6 py-3.5 bg-slate-900 hover:bg-slate-800 text-white rounded-2xl shadow-lg shadow-slate-900/15 transition-all hover:-translate-y-0.5">
+              <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
+              </svg>
+              <div class="text-left">
+                <div class="text-[10px] uppercase tracking-wider text-slate-300">Télécharger sur</div>
+                <div class="text-sm font-bold leading-tight">App Store</div>
+              </div>
+            </button>
+
+            <button onclick="openDownloadModal('Android')" class="w-full sm:w-auto flex items-center justify-center gap-3 px-6 py-3.5 bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 rounded-2xl shadow-sm transition-all hover:-translate-y-0.5">
+              <svg class="w-7 h-7" viewBox="0 0 24 24">
+                <path fill="#10B981" d="M3.61 1.814L13.793 12 3.61 22.186a1.98 1.98 0 0 1-.485-1.31V3.124c0-.513.19-.976.485-1.31z"/>
+                <path fill="#3B82F6" d="M17.243 8.55L13.793 12l3.45 3.45 3.896-2.218c.748-.426.748-1.504 0-1.93L17.243 8.55z"/>
+                <path fill="#F59E0B" d="M3.61 22.186L13.793 12l3.45 3.45-12.192 6.942c-.526.3-1.132.22-1.441-.206z"/>
+                <path fill="#EF4444" d="M17.243 8.55L5.051 1.608c-.526-.3-1.132-.22-1.441.206L13.793 12l3.45-3.45z"/>
+              </svg>
+              <div class="text-left">
+                <div class="text-[10px] uppercase tracking-wider text-slate-500">Disponible sur</div>
+                <div class="text-sm font-bold leading-tight">Google Play</div>
+              </div>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 max-w-md mx-auto lg:mx-0">
+            <div>
+              <div class="text-2xl font-extrabold text-slate-900">54 Pays</div>
+              <div class="text-xs text-slate-500 font-medium">Toute l'Afrique couverte</div>
+            </div>
+            <div>
+              <div class="text-2xl font-extrabold text-emerald-600">1,5 %</div>
+              <div class="text-xs text-slate-500 font-medium">Frais fixes transparents</div>
+            </div>
+            <div>
+              <div class="text-2xl font-extrabold text-slate-900">WhatsApp</div>
+              <div class="text-xs text-slate-500 font-medium">Support client local</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prototype smartphone -->
+        <div class="lg:col-span-6 flex flex-col items-center justify-center relative">
+          <div class="mb-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-medium shadow-md animate-float">
+            <span class="text-emerald-400">●</span> Testez l'application directement ci-dessous (démo)
+          </div>
+
+          <div class="relative w-[330px] sm:w-[355px] h-[680px] bg-slate-900 rounded-[3rem] p-3 shadow-phone border-4 border-slate-800">
+            <div class="absolute top-5 left-1/2 -translate-x-1/2 w-28 h-6 bg-slate-950 rounded-full z-30 flex items-center justify-end px-3">
+              <div class="w-2.5 h-2.5 rounded-full bg-slate-800 border border-slate-700"></div>
+            </div>
+
+            <div class="w-full h-full bg-[#f1f7f7] rounded-[2.3rem] overflow-hidden flex flex-col relative">
+
+              <!-- Barre d'état -->
+              <div class="pt-3 px-6 pb-1 bg-white text-slate-900 flex justify-between items-center text-[11px] font-semibold">
+                <span>09:41</span>
+                <div class="flex items-center gap-1.5">
+                  <span>5G</span>
+                  <div class="w-5 h-2.5 border border-slate-700 rounded-sm p-0.5"><div class="w-full h-full bg-slate-800 rounded-[1px]"></div></div>
+                </div>
+              </div>
+
+              <!-- Barre de l'application -->
+              <div class="bg-white border-b border-slate-200/70 px-4 py-2.5 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                  <button type="button" onclick="openPhoneSettings()" class="text-slate-900" aria-label="Paramètres">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  </button>
+                  <span class="text-lg font-extrabold text-slate-900 tracking-tight">MOATRANS</span>
+                </div>
+                <button type="button" onclick="showToast('Aucune nouvelle notification.', 'info')" class="text-slate-900" aria-label="Notifications">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg>
+                </button>
+              </div>
+
+              <!-- Contenu -->
+              <div class="flex-1 overflow-y-auto phone-scroll px-3 py-3">
+
+                <!-- ACCUEIL -->
+                <div id="phone-view-home" class="space-y-3">
+                  <div class="bg-[#0e6e4e] rounded-2xl p-3.5 text-white shadow-md">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <div class="min-w-0">
+                        <div class="text-[17px] font-extrabold truncate">Bonjour <span id="app-user-name">Visiteur</span></div>
+                        <div id="app-user-phone" class="text-[10px] text-emerald-100/90 truncate">Compte démo libre — créez votre profil</div>
+                      </div>
+                      <button type="button" onclick="switchPhoneTab('profile')" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-[10px] font-bold shrink-0 transition-colors">Mon compte</button>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5 mb-3">
+                      <div class="bg-white/15 rounded-xl p-2">
+                        <svg class="w-3.5 h-3.5 text-white/90 mb-1" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5"/></svg>
+                        <div id="stat-total" class="text-xl font-extrabold leading-none">3</div>
+                        <div class="text-[10px] text-white/80 mt-0.5">Transferts</div>
+                      </div>
+                      <div class="bg-white/15 rounded-xl p-2">
+                        <svg class="w-3.5 h-3.5 text-amber-300 mb-1" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <div id="stat-pending" class="text-xl font-extrabold leading-none">1</div>
+                        <div class="text-[10px] text-white/80 mt-0.5">En cours</div>
+                      </div>
+                      <div class="bg-white/15 rounded-xl p-2">
+                        <svg class="w-3.5 h-3.5 text-emerald-300 mb-1" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <div id="stat-done" class="text-xl font-extrabold leading-none">2</div>
+                        <div class="text-[10px] text-white/80 mt-0.5">Terminés</div>
+                      </div>
+                    </div>
+                    <button type="button" onclick="switchPhoneTab('send')" class="w-full py-2.5 bg-white text-[#0e6e4e] rounded-xl text-sm font-extrabold flex items-center justify-center gap-1.5">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/></svg>
+                      Envoyer maintenant
+                    </button>
+                  </div>
+
+                  <div class="bg-white rounded-2xl border border-slate-200/70 p-3.5">
+                    <div class="flex items-center justify-between mb-1">
+                      <h4 class="text-[15px] font-extrabold text-slate-900">Activité récente</h4>
+                      <button type="button" onclick="switchPhoneTab('transfers')" class="text-xs font-bold text-[#0e6e4e]">Voir tout ›</button>
+                    </div>
+                    <div id="phone-transactions-list" class="divide-y divide-slate-100"></div>
+                  </div>
+                </div>
+
+                <!-- CRÉER / GÉRER SON COMPTE DANS L'APP (AVEC CODE 4 CHIFFRES) -->
+                <div id="phone-view-profile" class="hidden space-y-3">
+                  <div class="flex items-center justify-between">
+                    <h4 class="text-sm font-extrabold text-slate-900">Créer / modifier mon compte</h4>
+                    <button type="button" onclick="switchPhoneTab('home')" class="text-xs text-slate-500 hover:text-slate-800">Retour</button>
+                  </div>
+
+                  <!-- Étape 1 : Informations du compte + choix SMS / E-mail -->
+                  <form id="profile-step1-form" onsubmit="requestAccountOtpCode(event)" class="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-sm space-y-2.5">
+                    <div>
+                      <label for="profile-name-input" class="block text-[10px] font-bold text-slate-600 mb-1">Nom complet</label>
+                      <input type="text" id="profile-name-input" required placeholder="Saisissez votre nom..." class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-slate-900 focus:outline-none focus:border-emerald-500" />
+                    </div>
+                    <div>
+                      <label for="profile-contact-input" class="block text-[10px] font-bold text-slate-600 mb-1">E-mail ou numéro de téléphone</label>
+                      <input type="text" id="profile-contact-input" required autocomplete="username" placeholder="Ex. : nom@exemple.com ou +225 07..." class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-slate-900 focus:outline-none focus:border-emerald-500" />
+                    </div>
+                    <div>
+                      <label for="profile-password-input" class="block text-[10px] font-bold text-slate-600 mb-1">Mot de passe</label>
+                      <div class="relative flex items-center">
+                        <input type="password" id="profile-password-input" required minlength="6" autocomplete="new-password" placeholder="Minimum 6 caractères..." class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl pl-2.5 pr-14 py-2 text-slate-900 focus:outline-none focus:border-emerald-500" />
+                        <button type="button" onclick="togglePasswordField('profile-password-input')" class="absolute right-2 text-[10px] font-bold text-emerald-700 hover:text-emerald-900 px-1.5 py-0.5">Voir</button>
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                      <div>
+                        <label for="profile-type-select" class="block text-[10px] font-bold text-slate-600 mb-1">Type de compte</label>
+                        <select id="profile-type-select" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 text-slate-900 focus:outline-none focus:border-emerald-500">
+                          <option value="Particulier">Particulier</option>
+                          <option value="Marchand">Marchand</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label for="profile-otp-channel" class="block text-[10px] font-bold text-slate-600 mb-1">Recevoir le code par</label>
+                        <select id="profile-otp-channel" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 text-slate-900 focus:outline-none focus:border-emerald-500">
+                          <option value="SMS">SMS</option>
+                          <option value="E-mail">E-mail</option>
+                        </select>
+                      </div>
+                    </div>
+                    <button type="submit" class="w-full py-2.5 bg-[#0e6e4e] hover:bg-[#0a5a3f] text-white text-xs font-extrabold rounded-xl shadow-sm transition-colors">
+                      Envoyer le code à 4 chiffres
+                    </button>
+                  </form>
+
+                  <!-- Étape 2 : Validation du code à 4 chiffres -->
+                  <form id="profile-otp-form" onsubmit="verifyAccountOtpCode(event)" class="hidden bg-white p-3 rounded-2xl border border-emerald-200 shadow-sm space-y-2.5">
+                    <div class="bg-emerald-50 border border-emerald-200/80 rounded-xl p-2.5 text-[11px] text-emerald-900">
+                      Code à 4 chiffres envoyé par <strong id="otp-channel-label">SMS</strong> vers <strong id="otp-target-label"></strong>.
+                    </div>
+                    <div>
+                      <label for="profile-otp-input" class="block text-[10px] font-bold text-slate-600 mb-1">Code de validation (4 chiffres)</label>
+                      <input type="text" id="profile-otp-input" inputmode="numeric" pattern="\d{4}" maxlength="4" minlength="4" required placeholder="0000" class="w-full text-center tracking-[0.5em] text-base font-extrabold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-emerald-500" />
+                    </div>
+                    <button type="submit" class="w-full py-2.5 bg-[#0e6e4e] hover:bg-[#0a5a3f] text-white text-xs font-extrabold rounded-xl shadow-sm transition-colors">
+                      Valider et créer le compte
+                    </button>
+                    <div class="flex items-center justify-between text-[11px] pt-0.5">
+                      <button type="button" onclick="resendAccountOtpCode()" class="font-bold text-emerald-700 hover:underline">Renvoyer le code</button>
+                      <button type="button" onclick="backToAccountStep1()" class="font-semibold text-slate-500 hover:text-slate-800">Modifier les infos</button>
+                    </div>
+                  </form>
+                </div>
+
+                <!-- CONNEXION APRÈS OUVERTURE / ENREGISTREMENT -->
+                <div id="phone-view-login" class="hidden space-y-3">
+                  <div class="flex items-center justify-between">
+                    <h4 class="text-sm font-extrabold text-slate-900">Connexion</h4>
+                    <button type="button" onclick="switchPhoneTab('profile')" class="text-xs font-bold text-[#0e6e4e] hover:underline">Modifier le compte</button>
+                  </div>
+                  <form onsubmit="handlePhoneLogin(event)" class="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-sm space-y-2.5">
+                    <div>
+                      <label for="login-identifier-input" class="block text-[10px] font-bold text-slate-600 mb-1">Nom d'utilisateur, e-mail ou numéro de téléphone</label>
+                      <input type="text" id="login-identifier-input" required autocomplete="username" placeholder="Identifiant, e-mail ou téléphone..." class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-slate-900 focus:outline-none focus:border-emerald-500" />
+                    </div>
+                    <div>
+                      <label for="login-password-input" class="block text-[10px] font-bold text-slate-600 mb-1">Mot de passe</label>
+                      <div class="relative flex items-center">
+                        <input type="password" id="login-password-input" required minlength="6" autocomplete="current-password" placeholder="Votre mot de passe..." class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl pl-2.5 pr-14 py-2 text-slate-900 focus:outline-none focus:border-emerald-500" />
+                        <button type="button" onclick="togglePasswordField('login-password-input')" class="absolute right-2 text-[10px] font-bold text-emerald-700 hover:text-emerald-900 px-1.5 py-0.5">Voir</button>
+                      </div>
+                    </div>
+                    <button type="submit" class="w-full py-2.5 bg-[#0e6e4e] hover:bg-[#0a5a3f] text-white text-xs font-extrabold rounded-xl shadow-sm transition-colors">
+                      Se connecter
+                    </button>
+                  </form>
+                </div>
+
+                <!-- ENVOYER -->
+                <div id="phone-view-send" class="hidden space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <h4 class="text-sm font-bold text-slate-900">Envoi panafricain (54 pays)</h4>
+                    <button onclick="switchPhoneTab('home')" class="text-xs text-slate-500 hover:text-slate-800">Annuler</button>
+                  </div>
+
+                  <div class="bg-white p-3 rounded-2xl border border-slate-100 shadow-sm space-y-2">
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-500 mb-1">Pays du destinataire (54 pays d'Afrique)</label>
+                      <select id="phone-dest-country" onchange="updatePhoneDestInfo()" class="w-full text-[11px] font-bold bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-slate-900 focus:outline-none focus:border-emerald-500"></select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-1.5">
+                      <div>
+                        <label class="block text-[10px] font-semibold text-slate-500 mb-1">Monnaie d'envoi (défiler)</label>
+                        <select id="phone-send-currency" size="3" onchange="phoneSendCurrChanged()" class="scroll-picker-box custom-scroll-list w-full text-[10px] font-bold bg-white border border-slate-200 rounded-xl px-2 py-1 text-slate-900 focus:outline-none focus:border-emerald-500 overflow-y-auto"></select>
+                      </div>
+                      <div>
+                        <label class="block text-[10px] font-semibold text-slate-500 mb-1">Monnaie destinataire (défiler)</label>
+                        <select id="phone-receive-currency" size="3" onchange="updatePhoneSendFee()" class="scroll-picker-box custom-scroll-list w-full text-[10px] font-bold bg-white border border-slate-200 rounded-xl px-2 py-1 text-slate-900 focus:outline-none focus:border-emerald-500 overflow-y-auto"></select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-500 mb-1">Nom & téléphone du bénéficiaire</label>
+                      <input type="text" id="phone-recipient" value="" placeholder="Saisissez le nom et le numéro..." class="w-full text-[11px] font-semibold bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-slate-900 focus:outline-none focus:border-emerald-500" />
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-1.5">
+                      <div>
+                        <label class="block text-[10px] font-semibold text-slate-500 mb-1">Opérateur dépôt</label>
+                        <select id="phone-operator" onchange="updatePhoneMerchantAccount()" class="w-full text-[10px] font-bold bg-white border border-slate-200 rounded-xl px-2 py-1.5 text-slate-900 focus:outline-none focus:border-emerald-500">
+                          <option value="momo">Mobile Money</option>
+                          <option value="orange">Orange Money</option>
+                          <option value="wave">Wave</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="block text-[10px] font-semibold text-slate-500 mb-1">Compte collecte</label>
+                        <select id="phone-op-country" onchange="updatePhoneMerchantAccount()" class="w-full text-[10px] font-bold bg-white border border-slate-200 rounded-xl px-2 py-1.5 text-slate-900 focus:outline-none focus:border-emerald-500">
+                          <option value="GN">🇬🇳 Guinée (+224)</option>
+                          <option value="CI">🇨🇮 Côte d'Ivoire (+225)</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="bg-slate-900 text-white p-2 rounded-xl flex items-center justify-between gap-2">
+                      <div class="min-w-0">
+                        <div id="phone-merchant-label" class="text-[9px] text-emerald-400 font-semibold truncate">Compte officiel Mobile Money 🇬🇳</div>
+                        <div id="phone-merchant-number" class="text-[11px] font-extrabold tracking-wide">+224 666 05 31 82</div>
+                      </div>
+                      <button type="button" onclick="copyPhoneMerchantNumber()" class="px-2 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[10px] font-extrabold shrink-0 transition-colors">Copier</button>
+                    </div>
+
+                    <div>
+                      <div class="flex items-center justify-between mb-1">
+                        <label for="phone-send-amount" class="text-[10px] font-semibold text-slate-500">Saisir le montant (<span id="send-currency-label">FCFA</span>)</label>
+                        <div class="flex items-center gap-1">
+                          <button type="button" onclick="setPhoneQuickAmount(10000)" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-emerald-100 text-[9px] font-bold text-slate-700">10k</button>
+                          <button type="button" onclick="setPhoneQuickAmount(50000)" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-emerald-100 text-[9px] font-bold text-slate-700">50k</button>
+                        </div>
+                      </div>
+                      <input type="number" id="phone-send-amount" value="25000" min="0" step="any" placeholder="Saisir le montant..." class="w-full text-sm font-extrabold bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-slate-900 focus:outline-none focus:border-emerald-500" />
+                    </div>
+
+                    <div class="bg-emerald-50/80 border border-emerald-200/70 p-2 rounded-xl space-y-0.5 text-[10px]">
+                      <div class="flex justify-between text-slate-600">
+                        <span>Taux de conversion (indicatif)</span>
+                        <span id="phone-send-rate" class="font-bold text-emerald-700">1 FCFA = 14,25 GNF</span>
+                      </div>
+                      <div class="flex justify-between text-slate-600">
+                        <span>Frais de transaction (1,5 %)</span>
+                        <span id="phone-send-fee" class="font-bold text-emerald-700">375 FCFA</span>
+                      </div>
+                      <div class="flex justify-between text-slate-700">
+                        <span>Bénéficiaire reçoit</span>
+                        <span id="phone-send-received" class="font-bold text-slate-900">356 250 GNF</span>
+                      </div>
+                      <div class="flex justify-between text-slate-900 font-extrabold pt-0.5 border-t border-emerald-200/60">
+                        <span>Total à verser</span>
+                        <span id="phone-send-total">25 375 FCFA</span>
+                      </div>
+                    </div>
+
+                    <button onclick="executePhoneTransfer()" class="w-full py-2 bg-[#0e6e4e] hover:bg-[#0a5a3f] text-white text-xs font-bold rounded-xl shadow-md transition-all">
+                      Confirmer le versement & l'envoi
+                    </button>
+                  </div>
+                </div>
+
+                <!-- CRÉDIT TEL -->
+                <div id="phone-view-credit" class="hidden space-y-3">
+                  <div class="flex items-center justify-between">
+                    <h4 class="text-sm font-extrabold text-slate-900">Crédit téléphonique & factures</h4>
+                    <button type="button" onclick="switchPhoneTab('home')" class="text-xs text-slate-500 hover:text-slate-800">Retour</button>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="payQuickBill('Crédit Orange', 2000)" class="p-3 bg-white hover:bg-emerald-50 rounded-2xl border border-slate-200/70 text-left transition-colors">
+                      <div class="w-8 h-8 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center font-extrabold text-xs mb-1.5">OM</div>
+                      <div class="text-xs font-bold text-slate-800">Crédit Orange</div>
+                      <div class="text-[10px] text-slate-500">2 000 FCFA</div>
+                    </button>
+                    <button type="button" onclick="payQuickBill('Crédit MTN', 2000)" class="p-3 bg-white hover:bg-emerald-50 rounded-2xl border border-slate-200/70 text-left transition-colors">
+                      <div class="w-8 h-8 rounded-lg bg-yellow-100 text-yellow-600 flex items-center justify-center font-extrabold text-xs mb-1.5">MTN</div>
+                      <div class="text-xs font-bold text-slate-800">Crédit MTN</div>
+                      <div class="text-[10px] text-slate-500">2 000 FCFA</div>
+                    </button>
+                    <button type="button" onclick="payQuickBill('Crédit Moov', 2000)" class="p-3 bg-white hover:bg-emerald-50 rounded-2xl border border-slate-200/70 text-left transition-colors">
+                      <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center font-extrabold text-xs mb-1.5">MV</div>
+                      <div class="text-xs font-bold text-slate-800">Crédit Moov</div>
+                      <div class="text-[10px] text-slate-500">2 000 FCFA</div>
+                    </button>
+                    <button type="button" onclick="payQuickBill('Électricité CIE', 12000)" class="p-3 bg-white hover:bg-emerald-50 rounded-2xl border border-slate-200/70 text-left transition-colors">
+                      <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center text-sm mb-1.5">⚡</div>
+                      <div class="text-xs font-bold text-slate-800">Électricité</div>
+                      <div class="text-[10px] text-slate-500">12 000 FCFA</div>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- TRANSFERTS -->
+                <div id="phone-view-transfers" class="hidden space-y-3">
+                  <div class="flex items-center justify-between">
+                    <h4 class="text-sm font-extrabold text-slate-900">Mes transferts</h4>
+                    <button type="button" onclick="switchPhoneTab('home')" class="text-xs text-slate-500 hover:text-slate-800">Retour</button>
+                  </div>
+                  <div class="bg-white rounded-2xl border border-slate-200/70 p-3.5">
+                    <div id="phone-transfers-full" class="divide-y divide-slate-100"></div>
+                  </div>
+                </div>
+
+                <!-- AIDE -->
+                <div id="phone-view-support" class="hidden space-y-3">
+                  <div class="flex items-center justify-between">
+                    <h4 class="text-sm font-bold text-slate-900">Aide & Support</h4>
+                    <button onclick="switchPhoneTab('home')" class="text-xs text-slate-500 hover:text-slate-800">Fermer</button>
+                  </div>
+
+                  <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-left">
+                    <div class="flex items-center gap-2 mb-1">
+                      <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                      <span class="text-[11px] font-bold text-emerald-900">Conseillers en ligne</span>
+                    </div>
+                    <p class="text-[10px] text-emerald-800 leading-relaxed">
+                      Une question sur un transfert FCFA / GNF ? Contactez notre équipe sur WhatsApp ou par e-mail.
+                    </p>
+                  </div>
+
+                  <div class="space-y-2">
+                    <a href="https://wa.me/224666053182" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 bg-white hover:bg-emerald-50 rounded-2xl border border-slate-100 shadow-sm transition-colors">
+                      <div class="flex items-center gap-2.5">
+                        <span class="text-lg">🇬🇳</span>
+                        <div>
+                          <div class="text-xs font-bold text-slate-900">WhatsApp Guinée</div>
+                          <div class="text-[11px] font-semibold text-emerald-600">+224 666 05 31 82</div>
+                        </div>
+                      </div>
+                      <span class="px-2 py-1 rounded-lg bg-emerald-500 text-white text-[10px] font-bold">Discuter</span>
+                    </a>
+                    <a href="https://wa.me/2250500244413" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 bg-white hover:bg-emerald-50 rounded-2xl border border-slate-100 shadow-sm transition-colors">
+                      <div class="flex items-center gap-2.5">
+                        <span class="text-lg">🇨🇮</span>
+                        <div>
+                          <div class="text-xs font-bold text-slate-900">WhatsApp Côte d'Ivoire</div>
+                          <div class="text-[11px] font-semibold text-emerald-600">+225 05 00 24 44 13</div>
+                        </div>
+                      </div>
+                      <span class="px-2 py-1 rounded-lg bg-emerald-500 text-white text-[10px] font-bold">Discuter</span>
+                    </a>
+                    <a href="mailto:maotransfertmoney@gmail.com" class="flex items-center justify-between p-3 bg-white hover:bg-slate-50 rounded-2xl border border-slate-100 shadow-sm transition-colors">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="text-base">✉️</span>
+                        <div class="truncate">
+                          <div class="text-xs font-bold text-slate-900">Assistance e-mail</div>
+                          <div class="text-[10px] text-slate-500 truncate">maotransfertmoney@gmail.com</div>
+                        </div>
+                      </div>
+                      <span class="px-2 py-1 rounded-lg bg-slate-900 text-white text-[10px] font-bold shrink-0">Écrire</span>
+                    </a>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Bouton d'aide flottant -->
+              <button type="button" id="phone-fab" onclick="switchPhoneTab('support')" class="absolute right-3 bottom-[72px] w-12 h-12 rounded-2xl bg-[#7c3aed] hover:bg-[#6d28d9] text-white shadow-lg shadow-violet-500/40 flex items-center justify-center z-10" aria-label="Aide">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 14v-2a9 9 0 0118 0v2M3 14h3v5H4a1 1 0 01-1-1v-4zm18 0h-3v5h2a1 1 0 001-1v-4zM18 19a3 3 0 01-3 3h-2"/></svg>
+              </button>
+
+              <!-- Barre de navigation -->
+              <div class="bg-white border-t border-slate-200/70 px-2 py-2 flex justify-between items-center text-[10px] font-bold text-slate-500">
+                <button type="button" onclick="switchPhoneTab('home')" id="nav-tab-home" class="flex-1 flex flex-col items-center gap-0.5 py-1.5 rounded-2xl bg-[#dcefeb] text-[#0e6e4e]">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+                  <span>Accueil</span>
+                </button>
+                <button type="button" onclick="switchPhoneTab('send')" id="nav-tab-send" class="flex-1 flex flex-col items-center gap-0.5 py-1.5 rounded-2xl">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/></svg>
+                  <span>Envoyer</span>
+                </button>
+                <button type="button" onclick="switchPhoneTab('credit')" id="nav-tab-credit" class="flex-1 flex flex-col items-center gap-0.5 py-1.5 rounded-2xl">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                  <span>Crédit tel</span>
+                </button>
+                <button type="button" onclick="switchPhoneTab('transfers')" id="nav-tab-transfers" class="flex-1 flex flex-col items-center gap-0.5 py-1.5 rounded-2xl">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                  <span>Transferts</span>
+                </button>
+              </div>
+
+              <!-- PARAMÈTRES (plein écran) -->
+              <div id="phone-settings" class="hidden absolute inset-0 z-30 bg-[#f0f2f5] flex flex-col">
+                <div class="bg-[#2c5498] text-white pt-9 pb-3 px-4 flex items-center">
+                  <button type="button" onclick="closePhoneSettings()" class="w-8" aria-label="Retour">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                  </button>
+                  <span class="flex-1 text-center text-base font-extrabold pr-8">Paramètres</span>
+                </div>
+                <div class="flex-1 overflow-y-auto phone-scroll p-3 space-y-2.5">
+                  <div class="bg-white rounded-2xl border border-slate-200/70 p-3 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    </div>
+                    <span id="settings-profile-summary" class="flex-1 text-xs font-semibold text-slate-600 leading-tight">Profil de démonstration</span>
+                    <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-extrabold">Démo</span>
+                  </div>
+                  <button type="button" onclick="closePhoneSettings(); switchPhoneTab('profile');" class="w-full bg-white rounded-2xl border border-slate-200/70 p-3 flex items-center gap-3 text-left">
+                    <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    </div>
+                    <span class="flex-1 text-sm font-bold text-slate-900">Créer / modifier mon profil</span>
+                    <span class="text-slate-400 font-bold">›</span>
+                  </button>
+                  <button type="button" onclick="phoneSettingsItem('Sécurité')" class="w-full bg-white rounded-2xl border border-slate-200/70 p-3 flex items-center gap-3 text-left">
+                    <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    </div>
+                    <span class="flex-1 text-sm font-bold text-slate-900">Sécurité</span>
+                    <span class="text-slate-400 font-bold">›</span>
+                  </button>
+                  <button type="button" onclick="phoneSettingsItem('Conditions d\'utilisation')" class="w-full bg-white rounded-2xl border border-slate-200/70 p-3 flex items-center gap-3 text-left">
+                    <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    </div>
+                    <span class="flex-1 text-sm font-bold text-slate-900">Conditions d'utilisation</span>
+                    <span class="text-slate-400 font-bold">›</span>
+                  </button>
+                  <button type="button" onclick="resetPhoneProfile()" class="w-full bg-white rounded-2xl border border-slate-200/70 p-3 flex items-center gap-3 text-left">
+                    <div class="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                    </div>
+                    <span class="flex-1 text-sm font-bold text-red-600 leading-tight">Réinitialiser le profil démo</span>
+                  </button>
+                  <div class="text-center pt-4 text-[11px] font-semibold text-slate-400">
+                    <div>Version : 1.0.0 &nbsp; Build : 1</div>
+                    <div class="mt-1 text-slate-400">MOATRANS</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. RÉSEAUX DE PAIEMENT ==================== -->
+  <section class="py-10 bg-slate-900 text-white border-y border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-center text-xs sm:text-sm font-semibold uppercase tracking-widest text-slate-400 mb-6">
+        Rechargez et retirez via vos moyens habituels
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-8">
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-2xl bg-slate-800/80 border border-slate-700/70">
+          <span class="w-3 h-3 rounded-full bg-orange-500"></span><span class="font-bold text-sm sm:text-base">Orange Money</span>
+        </div>
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-2xl bg-slate-800/80 border border-slate-700/70">
+          <span class="w-3 h-3 rounded-full bg-yellow-400"></span><span class="font-bold text-sm sm:text-base">MTN MoMo</span>
+        </div>
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-2xl bg-slate-800/80 border border-slate-700/70">
+          <span class="w-3 h-3 rounded-full bg-sky-400"></span><span class="font-bold text-sm sm:text-base">Wave</span>
+        </div>
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-2xl bg-slate-800/80 border border-slate-700/70">
+          <span class="w-3 h-3 rounded-full bg-blue-500"></span><span class="font-bold text-sm sm:text-base">Moov Money</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SIMULATEUR ==================== -->
+  <section id="simulateur" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <div class="lg:col-span-5">
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-4">54 pays africains • Transparence totale</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-5">Calculez vos frais vers n'importe quel pays d'Afrique</h2>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-6">
+            Sélectionnez librement parmi les <strong class="text-slate-900">54 pays d'Afrique</strong> en envoi comme en réception. Avec <strong class="text-slate-900">MOATRANS</strong>, bénéficiez d'un tarif fixe de <span class="text-emerald-600 font-bold">1,5 %</span> et d'une conversion vers les devises africaines (XOF, GNF, XAF, NGN, GHS, MAD, KES, ZAR, etc.).
+          </p>
+          <ul class="space-y-3 text-sm text-slate-700">
+            <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold">✓</span>Frais de transaction fixes de 1,5 %</li>
+            <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold">✓</span>Afrique de l'Ouest, Centrale, de l'Est, Australe et du Nord</li>
+            <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold">✓</span>Réception sur Mobile Money, portefeuille ou compte bancaire</li>
+          </ul>
+          <p class="mt-5 text-xs text-slate-400">Les taux de change affichés sont indicatifs et non contractuels. Le taux appliqué est confirmé par notre équipe avant chaque opération.</p>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="bg-slate-50 border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-soft">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="text-xs font-bold text-slate-700">Faites défiler les listes ou saisissez le montant :</span>
+              <button type="button" id="toggle-picker-mode-btn" onclick="togglePickerViewMode()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 text-xs font-bold text-slate-800 hover:text-emerald-700 transition-colors">Mode liste défilante visuelle</button>
+            </div>
+
+            <div id="native-scroll-pickers">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <label for="sim-from-country" class="block text-xs font-bold uppercase tracking-wider text-slate-600">Pays de l'expéditeur</label>
+                    <span id="sim-from-country-active" class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">🇨🇮 Côte d'Ivoire</span>
+                  </div>
+                  <select id="sim-from-country" size="4" onchange="onSimFromCountryChange()" class="scroll-picker-box custom-scroll-list w-full bg-white border border-slate-300 rounded-2xl px-3 py-1.5 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <label for="sim-to-country" class="block text-xs font-bold uppercase tracking-wider text-slate-600">Pays du destinataire</label>
+                    <span id="sim-to-country-active" class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">🇬🇳 Guinée</span>
+                  </div>
+                  <select id="sim-to-country" size="4" onchange="onSimToCountryChange()" class="scroll-picker-box custom-scroll-list w-full bg-white border border-slate-300 rounded-2xl px-3 py-1.5 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <label for="sim-from-currency" class="block text-xs font-bold uppercase tracking-wider text-slate-600">Monnaie d'envoi</label>
+                    <span id="sim-from-curr-active" class="text-[11px] font-extrabold text-slate-800 bg-slate-200/70 px-2 py-0.5 rounded-md">FCFA</span>
+                  </div>
+                  <select id="sim-from-currency" size="4" onchange="calculateTransfer()" class="scroll-picker-box custom-scroll-list w-full bg-white border border-slate-300 rounded-2xl px-3 py-1.5 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <label for="sim-to-currency" class="block text-xs font-bold uppercase tracking-wider text-slate-600">Monnaie du destinataire</label>
+                    <span id="sim-to-curr-active" class="text-[11px] font-extrabold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md">GNF</span>
+                  </div>
+                  <select id="sim-to-currency" size="4" onchange="calculateTransfer()" class="scroll-picker-box custom-scroll-list w-full bg-white border border-slate-300 rounded-2xl px-3 py-1.5 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+                </div>
+              </div>
+            </div>
+
+            <div id="visual-scroll-pickers" class="hidden space-y-4 mb-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Pays de l'expéditeur</label>
+                  <div id="visual-from-country-list" class="custom-scroll-list h-36 overflow-y-auto bg-white border border-slate-300 rounded-2xl p-1.5 space-y-1"></div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Pays du destinataire</label>
+                  <div id="visual-to-country-list" class="custom-scroll-list h-36 overflow-y-auto bg-white border border-slate-300 rounded-2xl p-1.5 space-y-1"></div>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Monnaie d'envoi</label>
+                  <div id="visual-from-currency-list" class="custom-scroll-list h-36 overflow-y-auto bg-white border border-slate-300 rounded-2xl p-1.5 space-y-1"></div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Monnaie du destinataire</label>
+                  <div id="visual-to-currency-list" class="custom-scroll-list h-36 overflow-y-auto bg-white border border-slate-300 rounded-2xl p-1.5 space-y-1"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 mb-4">
+              <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                <label for="sim-amount" class="text-xs font-semibold text-slate-500">Saisissez le montant à envoyer</label>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="setSimQuickAmount(10000)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 text-xs font-bold transition-colors">10 000</button>
+                  <button type="button" onclick="setSimQuickAmount(50000)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 text-xs font-bold transition-colors">50 000</button>
+                  <button type="button" onclick="setSimQuickAmount(100000)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 text-xs font-bold transition-colors">100 000</button>
+                  <span id="sim-from-badge" class="text-xs font-bold px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">🇨🇮 FCFA</span>
+                </div>
+              </div>
+              <input type="number" id="sim-amount" value="50000" min="0" step="any" placeholder="Entrez un montant..." oninput="calculateTransfer()" class="w-full text-2xl sm:text-3xl font-extrabold text-slate-900 focus:outline-none" />
+            </div>
+
+            <div class="pl-4 border-l-2 border-emerald-400 space-y-2.5 my-4 text-sm">
+              <div class="flex justify-between items-center">
+                <span class="text-slate-500">Bénéficiaire / Référence</span>
+                <span class="font-bold text-slate-800">Libre au moment de l'envoi</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-slate-500">Frais MOATRANS (1,5 %)</span>
+                <span id="sim-fee" class="font-bold text-slate-800">750 FCFA</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-slate-500">Total à verser (montant + 1,5 %)</span>
+                <span id="sim-total-debit" class="font-bold text-slate-900">50 750 FCFA</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-slate-500">Taux de conversion (indicatif)</span>
+                <span id="sim-rate" class="font-semibold text-emerald-600">1 FCFA = 14,25 GNF</span>
+              </div>
+            </div>
+
+            <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4 mb-6">
+              <div class="flex justify-between items-center mb-1">
+                <span id="sim-received-label" class="text-xs font-semibold text-emerald-800">Montant net estimé en 🇬🇳 Guinée</span>
+                <span id="sim-to-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-emerald-200/70 text-emerald-900">GNF</span>
+              </div>
+              <div id="sim-received" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">712 500 GNF</div>
+            </div>
+
+            <button onclick="triggerSimulationAction()" class="w-full py-4 bg-slate-900 hover:bg-emerald-600 text-white font-bold rounded-2xl shadow-lg transition-all duration-200 flex items-center justify-center gap-2">
+              <span>Demander ce transfert</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. LES 54 PAYS ==================== -->
+  <section id="pays-eligibles" class="py-20 bg-slate-50 border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-3">🌍 Réseau continental complet</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">Couverture panafricaine — les 54 pays éligibles</h2>
+        <p class="text-slate-600 text-base sm:text-lg">
+          Envoyez et recevez de l'argent dans chacun des <strong class="text-slate-900">54 États d'Afrique</strong> avec un tarif unique de <span class="text-emerald-600 font-bold">1,5 %</span>. Cliquez sur un pays pour le sélectionner dans le simulateur.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-soft mb-8">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div id="region-filters" class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="setCountryRegionFilter('ALL')" data-region="ALL" class="region-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white transition-colors">Tous (54)</button>
+            <button type="button" onclick="setCountryRegionFilter('Ouest')" data-region="Ouest" class="region-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Afrique de l'Ouest (16)</button>
+            <button type="button" onclick="setCountryRegionFilter('Centrale')" data-region="Centrale" class="region-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Afrique Centrale (9)</button>
+            <button type="button" onclick="setCountryRegionFilter('Est')" data-region="Est" class="region-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Afrique de l'Est (14)</button>
+            <button type="button" onclick="setCountryRegionFilter('Australe')" data-region="Australe" class="region-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Afrique Australe (9)</button>
+            <button type="button" onclick="setCountryRegionFilter('Nord')" data-region="Nord" class="region-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Afrique du Nord (6)</button>
+          </div>
+
+          <div class="relative w-full lg:w-72">
+            <input type="text" id="country-search-input" oninput="renderAfricanCountriesGrid()" placeholder="Rechercher un pays, devise, +225..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div id="african-countries-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. COMPTES DE VERSEMENT ==================== -->
+  <section id="comptes-versement" class="py-20 bg-slate-900 text-white border-y border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3">Comptes marchands & collecte officiels</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">Comptes de versement & paiement Mobile Money</h2>
+        <p class="text-slate-300 text-base sm:text-lg">
+          Effectuez vos dépôts (frais de <span class="text-emerald-400 font-bold">1,5 %</span> inclus) uniquement sur les numéros officiels <strong class="text-white">MOATRANS</strong> ci-dessous, puis confirmez votre versement à notre support.
+        </p>
+      </div>
+
+      <div class="bg-slate-800/80 border border-slate-700 rounded-3xl p-6 sm:p-8 mb-10 max-w-4xl mx-auto shadow-xl">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+          <div>
+            <label for="web-op-select" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">1. Choisir l'opérateur</label>
+            <select id="web-op-select" onchange="updateWebMerchantSelector()" class="w-full bg-slate-900 border border-slate-700 rounded-2xl px-4 py-3.5 text-sm font-bold text-white focus:outline-none focus:border-emerald-500">
+              <option value="momo">Mobile Money (MTN / Moov)</option>
+              <option value="orange">Orange Money</option>
+              <option value="wave">Wave</option>
+            </select>
+          </div>
+          <div>
+            <label for="web-country-select" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">2. Choisir le pays</label>
+            <select id="web-country-select" onchange="updateWebMerchantSelector()" class="w-full bg-slate-900 border border-slate-700 rounded-2xl px-4 py-3.5 text-sm font-bold text-white focus:outline-none focus:border-emerald-500">
+              <option value="GN">🇬🇳 Guinée (+224)</option>
+              <option value="CI">🇨🇮 Côte d'Ivoire (+225)</option>
+            </select>
+          </div>
+          <div class="bg-emerald-500/10 border border-emerald-500/40 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <div id="web-selected-op-label" class="text-[11px] font-semibold text-emerald-300">Mobile Money — Guinée 🇬🇳</div>
+              <div id="web-selected-op-number" class="text-base sm:text-lg font-extrabold text-white">+224 666 05 31 82</div>
+            </div>
+            <button type="button" onclick="copyTextToClipboard(document.getElementById('web-selected-op-number').textContent, 'Numéro officiel copié !')" class="px-3.5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold rounded-xl shrink-0 transition-colors">Copier le numéro</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Mobile Money -->
+        <div class="bg-slate-800/60 border border-slate-700/80 rounded-3xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-yellow-400/15 border border-yellow-400/30 text-yellow-300 flex items-center justify-center font-extrabold text-lg">MM</div>
+              <span class="px-3 py-1 rounded-full bg-slate-700 text-slate-200 text-xs font-bold">Frais : 1,5 %</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-white mb-1">Mobile Money</h3>
+            <p class="text-xs text-slate-400 mb-6">MTN MoMo & Moov Money — comptes de dépôt officiels</p>
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-700 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[11px] text-slate-400 font-semibold">🇬🇳 Guinée</div>
+                  <div class="text-sm sm:text-base font-extrabold text-white">+224 666 05 31 82</div>
+                </div>
+                <button type="button" onclick="copyTextToClipboard('+224 666 05 31 82', 'Numéro Mobile Money Guinée copié !')" class="px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 text-xs font-bold transition-colors">Copier</button>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-700 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[11px] text-slate-400 font-semibold">🇨🇮 Côte d'Ivoire</div>
+                  <div class="text-sm sm:text-base font-extrabold text-white">+225 05 00 24 44 13</div>
+                </div>
+                <button type="button" onclick="copyTextToClipboard('+225 05 00 24 44 13', 'Numéro Mobile Money Côte d\'Ivoire copié !')" class="px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 text-xs font-bold transition-colors">Copier</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Orange Money -->
+        <div class="bg-slate-800/60 border border-slate-700/80 rounded-3xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-orange-500/15 border border-orange-500/30 text-orange-400 flex items-center justify-center font-extrabold text-lg">OM</div>
+              <span class="px-3 py-1 rounded-full bg-slate-700 text-slate-200 text-xs font-bold">Frais : 1,5 %</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-white mb-1">Orange Money</h3>
+            <p class="text-xs text-slate-400 mb-6">Comptes marchands Orange Money Guinée & Côte d'Ivoire</p>
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-700 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[11px] text-slate-400 font-semibold">🇬🇳 Guinée</div>
+                  <div class="text-sm sm:text-base font-extrabold text-white">+224 621 91 41 89</div>
+                </div>
+                <button type="button" onclick="copyTextToClipboard('+224 621 91 41 89', 'Numéro Orange Money Guinée copié !')" class="px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 text-xs font-bold transition-colors">Copier</button>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-700 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[11px] text-slate-400 font-semibold">🇨🇮 Côte d'Ivoire</div>
+                  <div class="text-sm sm:text-base font-extrabold text-white">+225 07 17 11 77 67</div>
+                </div>
+                <button type="button" onclick="copyTextToClipboard('+225 07 17 11 77 67', 'Numéro Orange Money Côte d\'Ivoire copié !')" class="px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 text-xs font-bold transition-colors">Copier</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wave -->
+        <div class="bg-slate-800/60 border border-slate-700/80 rounded-3xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-sky-400/15 border border-sky-400/30 text-sky-300 flex items-center justify-center font-extrabold text-lg">W</div>
+              <span class="px-3 py-1 rounded-full bg-slate-700 text-slate-200 text-xs font-bold">Frais : 1,5 %</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-white mb-1">Wave</h3>
+            <p class="text-xs text-slate-400 mb-6">Comptes marchands Wave Guinée & Côte d'Ivoire</p>
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-700 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[11px] text-slate-400 font-semibold">🇬🇳 Guinée</div>
+                  <div class="text-sm sm:text-base font-extrabold text-white">+224 621 91 41 89</div>
+                </div>
+                <button type="button" onclick="copyTextToClipboard('+224 621 91 41 89', 'Numéro Wave Guinée copié !')" class="px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 text-xs font-bold transition-colors">Copier</button>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-700 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[11px] text-slate-400 font-semibold">🇨🇮 Côte d'Ivoire</div>
+                  <div class="text-sm sm:text-base font-extrabold text-white">+225 05 00 24 44 13</div>
+                </div>
+                <button type="button" onclick="copyTextToClipboard('+225 05 00 24 44 13', 'Numéro Wave Côte d\'Ivoire copié !')" class="px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 text-xs font-bold transition-colors">Copier</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. SERVICE CLIENT ==================== -->
+  <section id="support" class="py-20 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-3">Service client</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">Une équipe locale à votre écoute</h2>
+        <p class="text-slate-600 text-base sm:text-lg">Une question sur un transfert, un dépôt ou un taux ? Écrivez-nous, nous répondons depuis la Guinée et la Côte d'Ivoire.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <a href="https://wa.me/224666053182" target="_blank" rel="noopener noreferrer" class="group bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 rounded-3xl p-6 transition-all">
+          <div class="text-3xl mb-3">🇬🇳</div>
+          <h3 class="text-lg font-extrabold text-slate-900 mb-1">WhatsApp Guinée</h3>
+          <p class="text-sm font-semibold text-emerald-700 mb-4">+224 666 05 31 82</p>
+          <span class="inline-block px-4 py-2 rounded-xl bg-emerald-500 group-hover:bg-emerald-600 text-white text-xs font-bold">Discuter maintenant</span>
+        </a>
+        <a href="https://wa.me/2250500244413" target="_blank" rel="noopener noreferrer" class="group bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 rounded-3xl p-6 transition-all">
+          <div class="text-3xl mb-3">🇨🇮</div>
+          <h3 class="text-lg font-extrabold text-slate-900 mb-1">WhatsApp Côte d'Ivoire</h3>
+          <p class="text-sm font-semibold text-emerald-700 mb-4">+225 05 00 24 44 13</p>
+          <span class="inline-block px-4 py-2 rounded-xl bg-emerald-500 group-hover:bg-emerald-600 text-white text-xs font-bold">Discuter maintenant</span>
+        </a>
+        <a href="mailto:maotransfertmoney@gmail.com" class="group bg-slate-50 hover:bg-slate-100 border border-slate-200 hover:border-slate-400 rounded-3xl p-6 transition-all">
+          <div class="text-3xl mb-3">✉️</div>
+          <h3 class="text-lg font-extrabold text-slate-900 mb-1">Assistance e-mail</h3>
+          <p class="text-sm font-semibold text-slate-600 mb-4 break-all">maotransfertmoney@gmail.com</p>
+          <span class="inline-block px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Écrire un e-mail</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. PIED DE PAGE ==================== -->
+  <footer class="bg-slate-900 text-slate-400 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div>
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" /></svg>
+            </div>
+            <span class="text-xl font-extrabold text-white">MOA<span class="text-emerald-400">TRANS</span></span>
+          </div>
+          <p class="text-sm leading-relaxed">Transférez et payez partout en Afrique, à frais fixes de 1,5 %.</p>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-4">Navigation</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#simulateur" class="hover:text-emerald-400 transition-colors">Simulateur</a></li>
+            <li><a href="#pays-eligibles" class="hover:text-emerald-400 transition-colors">Pays éligibles</a></li>
+            <li><a href="#comptes-versement" class="hover:text-emerald-400 transition-colors">Comptes officiels</a></li>
+            <li><a href="#support" class="hover:text-emerald-400 transition-colors">Service client</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-4">Contact</h4>
+          <ul class="space-y-2 text-sm">
+            <li>🇬🇳 +224 666 05 31 82</li>
+            <li>🇨🇮 +225 05 00 24 44 13</li>
+            <li>✉️ maotransfertmoney@gmail.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-10 pt-6 border-t border-slate-800 text-xs text-slate-500">
+        <p>© 2026 MOATRANS. Tous droits réservés. Les taux de change affichés sont indicatifs et non contractuels. L'application mobile et l'espace client sont présentés ici sous forme de démonstration.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALE (COMPTE / TÉLÉCHARGEMENT) ==================== -->
+  <div id="action-modal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4" onclick="if(event.target===this) closeModal()">
+    <div class="relative w-full max-w-md bg-white rounded-3xl shadow-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+      <button type="button" onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm" aria-label="Fermer">✕</button>
+
+      <!-- Ouvrir un compte -->
+      <div id="modal-content-account">
+        <h3 id="modal-title" class="text-xl font-extrabold text-slate-900 mb-1">Ouvrir un compte MOATRANS</h3>
+        <p id="acc-intro" class="text-sm text-slate-500 mb-5">Remplissez ce formulaire puis cliquez sur « Valider ». WhatsApp s'ouvre avec votre demande déjà écrite : il ne reste qu'à appuyer sur Envoyer, et notre équipe ouvre votre compte.</p>
+        <form onsubmit="handleAccountSubmit(event)" class="space-y-3.5">
+          <div>
+            <label for="acc-name" class="block text-xs font-bold text-slate-600 mb-1">Nom complet</label>
+            <input type="text" id="acc-name" required placeholder="Saisissez votre nom complet" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="acc-country" class="block text-xs font-bold text-slate-600 mb-1">1. Pays de résidence</label>
+            <select id="acc-country" onchange="onAccCountryChange()" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+          </div>
+          <div>
+            <label for="acc-phone" class="block text-xs font-bold text-slate-600 mb-1">2. Numéro de téléphone (indicatif ajouté automatiquement)</label>
+            <input type="tel" id="acc-phone" required placeholder="+225 07 00 00 00 00" inputmode="tel" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="acc-type" class="block text-xs font-bold text-slate-600 mb-1">Type de compte</label>
+            <select id="acc-type" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option>Particulier</option>
+              <option>Marchand</option>
+            </select>
+          </div>
+          <input type="text" id="acc-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" />
+          <button type="submit" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl shadow-md shadow-emerald-500/20 transition-all">Valider ma demande</button>
+          <p id="acc-note" class="text-[11px] text-slate-400 text-center">Votre demande n'est enregistrée qu'une fois le message envoyé sur WhatsApp.</p>
+        </form>
+      </div>
+
+      <!-- Télécharger l'app -->
+      <div id="modal-content-download" class="hidden">
+        <h3 id="download-modal-title" class="text-xl font-extrabold text-slate-900 mb-1">Télécharger l'application MOATRANS</h3>
+        <p class="text-sm text-slate-500 mb-5">L'application mobile arrive bientôt sur l'App Store et Google Play. En attendant, vous pouvez effectuer vos transferts directement avec notre équipe.</p>
+        <div class="space-y-2.5">
+          <a href="https://wa.me/224666053182?text=Bonjour%20MOATRANS%2C%20je%20souhaite%20%C3%AAtre%20pr%C3%A9venu%20de%20la%20sortie%20de%20l%27application." target="_blank" rel="noopener noreferrer" class="block w-full py-3.5 text-center bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl transition-all">Me prévenir à la sortie (WhatsApp)</a>
+          <a href="#simulateur" onclick="closeModal()" class="block w-full py-3.5 text-center bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-xl transition-all">Utiliser le simulateur en ligne</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const AFRICAN_COUNTRIES = [
+      { code: 'CI', name: "Côte d'Ivoire", flag: '🇨🇮', dial: '+225', currency: 'FCFA', region: 'Ouest', rateFromXOF: 1 },
+      { code: 'GN', name: 'Guinée', flag: '🇬🇳', dial: '+224', currency: 'GNF', region: 'Ouest', rateFromXOF: 14.25 },
+      { code: 'SN', name: 'Sénégal', flag: '🇸🇳', dial: '+221', currency: 'FCFA', region: 'Ouest', rateFromXOF: 1 },
+      { code: 'ML', name: 'Mali', flag: '🇲🇱', dial: '+223', currency: 'FCFA', region: 'Ouest', rateFromXOF: 1 },
+      { code: 'BF', name: 'Burkina Faso', flag: '🇧🇫', dial: '+226', currency: 'FCFA', region: 'Ouest', rateFromXOF: 1 },
+      { code: 'BJ', name: 'Bénin', flag: '🇧🇯', dial: '+229', currency: 'FCFA', region: 'Ouest', rateFromXOF: 1 },
+      { code: 'TG', name: 'Togo', flag: '🇹🇬', dial: '+228', currency: 'FCFA', region: 'Ouest', rateFromXOF: 1 },
+      { code: 'NE', name: 'Niger', flag: '🇳🇪', dial: '+227', currency: 'FCFA', region: 'Ouest', rateFromXOF: 1 },
+      { code: 'GW', name: 'Guinée-Bissau', flag: '🇬🇼', dial: '+245', currency: 'FCFA', region: 'Ouest', rateFromXOF: 1 },
+      { code: 'NG', name: 'Nigeria', flag: '🇳🇬', dial: '+234', currency: 'NGN', region: 'Ouest', rateFromXOF: 2.55 },
+      { code: 'GH', name: 'Ghana', flag: '🇬🇭', dial: '+233', currency: 'GHS', region: 'Ouest', rateFromXOF: 0.025 },
+      { code: 'MR', name: 'Mauritanie', flag: '🇲🇷', dial: '+222', currency: 'MRU', region: 'Ouest', rateFromXOF: 0.065 },
+      { code: 'GM', name: 'Gambie', flag: '🇬🇲', dial: '+220', currency: 'GMD', region: 'Ouest', rateFromXOF: 0.115 },
+      { code: 'SL', name: 'Sierra Leone', flag: '🇸🇱', dial: '+232', currency: 'SLE', region: 'Ouest', rateFromXOF: 0.038 },
+      { code: 'LR', name: 'Liberia', flag: '🇱🇷', dial: '+231', currency: 'LRD', region: 'Ouest', rateFromXOF: 0.315 },
+      { code: 'CV', name: 'Cap-Vert', flag: '🇨🇻', dial: '+238', currency: 'CVE', region: 'Ouest', rateFromXOF: 0.168 },
+      { code: 'CM', name: 'Cameroun', flag: '🇨🇲', dial: '+237', currency: 'XAF', region: 'Centrale', rateFromXOF: 1 },
+      { code: 'GA', name: 'Gabon', flag: '🇬🇦', dial: '+241', currency: 'XAF', region: 'Centrale', rateFromXOF: 1 },
+      { code: 'CG', name: 'Congo-Brazzaville', flag: '🇨🇬', dial: '+242', currency: 'XAF', region: 'Centrale', rateFromXOF: 1 },
+      { code: 'TD', name: 'Tchad', flag: '🇹🇩', dial: '+235', currency: 'XAF', region: 'Centrale', rateFromXOF: 1 },
+      { code: 'CF', name: 'République Centrafricaine', flag: '🇨🇫', dial: '+236', currency: 'XAF', region: 'Centrale', rateFromXOF: 1 },
+      { code: 'GQ', name: 'Guinée Équatoriale', flag: '🇬🇶', dial: '+240', currency: 'XAF', region: 'Centrale', rateFromXOF: 1 },
+      { code: 'CD', name: 'RD Congo', flag: '🇨🇩', dial: '+243', currency: 'CDF', region: 'Centrale', rateFromXOF: 4.65 },
+      { code: 'AO', name: 'Angola', flag: '🇦🇴', dial: '+244', currency: 'AOA', region: 'Centrale', rateFromXOF: 1.50 },
+      { code: 'ST', name: 'Sao Tomé-et-Principe', flag: '🇸🇹', dial: '+239', currency: 'STN', region: 'Centrale', rateFromXOF: 0.037 },
+      { code: 'KE', name: 'Kenya', flag: '🇰🇪', dial: '+254', currency: 'KES', region: 'Est', rateFromXOF: 0.212 },
+      { code: 'TZ', name: 'Tanzanie', flag: '🇹🇿', dial: '+255', currency: 'TZS', region: 'Est', rateFromXOF: 4.35 },
+      { code: 'UG', name: 'Ouganda', flag: '🇺🇬', dial: '+256', currency: 'UGX', region: 'Est', rateFromXOF: 6.10 },
+      { code: 'RW', name: 'Rwanda', flag: '🇷🇼', dial: '+250', currency: 'RWF', region: 'Est', rateFromXOF: 2.22 },
+      { code: 'BI', name: 'Burundi', flag: '🇧🇮', dial: '+257', currency: 'BIF', region: 'Est', rateFromXOF: 4.80 },
+      { code: 'ET', name: 'Éthiopie', flag: '🇪🇹', dial: '+251', currency: 'ETB', region: 'Est', rateFromXOF: 0.205 },
+      { code: 'DJ', name: 'Djibouti', flag: '🇩🇯', dial: '+253', currency: 'DJF', region: 'Est', rateFromXOF: 0.292 },
+      { code: 'SO', name: 'Somalie', flag: '🇸🇴', dial: '+252', currency: 'SOS', region: 'Est', rateFromXOF: 0.94 },
+      { code: 'ER', name: 'Érythrée', flag: '🇪🇷', dial: '+291', currency: 'ERN', region: 'Est', rateFromXOF: 0.025 },
+      { code: 'SS', name: 'Soudan du Sud', flag: '🇸🇸', dial: '+211', currency: 'SSP', region: 'Est', rateFromXOF: 2.40 },
+      { code: 'MG', name: 'Madagascar', flag: '🇲🇬', dial: '+261', currency: 'MGA', region: 'Est', rateFromXOF: 7.45 },
+      { code: 'MU', name: 'Maurice', flag: '🇲🇺', dial: '+230', currency: 'MUR', region: 'Est', rateFromXOF: 0.076 },
+      { code: 'SC', name: 'Seychelles', flag: '🇸🇨', dial: '+248', currency: 'SCR', region: 'Est', rateFromXOF: 0.022 },
+      { code: 'KM', name: 'Comores', flag: '🇰🇲', dial: '+269', currency: 'KMF', region: 'Est', rateFromXOF: 0.75 },
+      { code: 'ZA', name: 'Afrique du Sud', flag: '🇿🇦', dial: '+27', currency: 'ZAR', region: 'Australe', rateFromXOF: 0.030 },
+      { code: 'NA', name: 'Namibie', flag: '🇳🇦', dial: '+264', currency: 'NAD', region: 'Australe', rateFromXOF: 0.030 },
+      { code: 'BW', name: 'Botswana', flag: '🇧🇼', dial: '+267', currency: 'BWP', region: 'Australe', rateFromXOF: 0.022 },
+      { code: 'ZM', name: 'Zambie', flag: '🇿🇲', dial: '+260', currency: 'ZMW', region: 'Australe', rateFromXOF: 0.044 },
+      { code: 'ZW', name: 'Zimbabwe', flag: '🇿🇼', dial: '+263', currency: 'ZiG', region: 'Australe', rateFromXOF: 0.023 },
+      { code: 'MZ', name: 'Mozambique', flag: '🇲🇿', dial: '+258', currency: 'MZN', region: 'Australe', rateFromXOF: 0.105 },
+      { code: 'MW', name: 'Malawi', flag: '🇲🇼', dial: '+265', currency: 'MWK', region: 'Australe', rateFromXOF: 2.85 },
+      { code: 'LS', name: 'Lesotho', flag: '🇱🇸', dial: '+266', currency: 'LSL', region: 'Australe', rateFromXOF: 0.030 },
+      { code: 'SZ', name: 'Eswatini', flag: '🇸🇿', dial: '+268', currency: 'SZL', region: 'Australe', rateFromXOF: 0.030 },
+      { code: 'MA', name: 'Maroc', flag: '🇲🇦', dial: '+212', currency: 'MAD', region: 'Nord', rateFromXOF: 0.0165 },
+      { code: 'DZ', name: 'Algérie', flag: '🇩🇿', dial: '+213', currency: 'DZD', region: 'Nord', rateFromXOF: 0.22 },
+      { code: 'TN', name: 'Tunisie', flag: '🇹🇳', dial: '+216', currency: 'TND', region: 'Nord', rateFromXOF: 0.0051 },
+      { code: 'EG', name: 'Égypte', flag: '🇪🇬', dial: '+20', currency: 'EGP', region: 'Nord', rateFromXOF: 0.081 },
+      { code: 'LY', name: 'Libye', flag: '🇱🇾', dial: '+218', currency: 'LYD', region: 'Nord', rateFromXOF: 0.0079 },
+      { code: 'SD', name: 'Soudan', flag: '🇸🇩', dial: '+249', currency: 'SDG', region: 'Nord', rateFromXOF: 0.99 }
+    ];
+
+    const ELIGIBLE_CURRENCIES = [
+      { code: 'FCFA', label: 'FCFA — Franc CFA (UEMOA)', flag: '🇨🇮', rateFromXOF: 1 },
+      { code: 'GNF', label: 'GNF — Franc guinéen', flag: '🇬🇳', rateFromXOF: 14.25 },
+      { code: 'XAF', label: 'XAF — Franc CFA (CEMAC)', flag: '🇨🇲', rateFromXOF: 1 },
+      { code: 'NGN', label: 'NGN — Naira nigérian', flag: '🇳🇬', rateFromXOF: 2.55 },
+      { code: 'GHS', label: 'GHS — Cedi ghanéen', flag: '🇬🇭', rateFromXOF: 0.025 },
+      { code: 'MAD', label: 'MAD — Dirham marocain', flag: '🇲🇦', rateFromXOF: 0.0165 },
+      { code: 'DZD', label: 'DZD — Dinar algérien', flag: '🇩🇿', rateFromXOF: 0.22 },
+      { code: 'TND', label: 'TND — Dinar tunisien', flag: '🇹🇳', rateFromXOF: 0.0051 },
+      { code: 'EGP', label: 'EGP — Livre égyptienne', flag: '🇪🇬', rateFromXOF: 0.081 },
+      { code: 'KES', label: 'KES — Shilling kényan', flag: '🇰🇪', rateFromXOF: 0.212 },
+      { code: 'TZS', label: 'TZS — Shilling tanzanien', flag: '🇹🇿', rateFromXOF: 4.35 },
+      { code: 'UGX', label: 'UGX — Shilling ougandais', flag: '🇺🇬', rateFromXOF: 6.10 },
+      { code: 'RWF', label: 'RWF — Franc rwandais', flag: '🇷🇼', rateFromXOF: 2.22 },
+      { code: 'ZAR', label: 'ZAR — Rand sud-africain', flag: '🇿🇦', rateFromXOF: 0.030 },
+      { code: 'CDF', label: 'CDF — Franc congolais', flag: '🇨🇩', rateFromXOF: 4.65 },
+      { code: 'MGA', label: 'MGA — Ariary malgache', flag: '🇲🇬', rateFromXOF: 7.45 },
+      { code: 'ETB', label: 'ETB — Birr éthiopien', flag: '🇪🇹', rateFromXOF: 0.205 },
+      { code: 'MRU', label: 'MRU — Ouguiya mauritanien', flag: '🇲🇷', rateFromXOF: 0.065 },
+      { code: 'GMD', label: 'GMD — Dalasi gambien', flag: '🇬🇲', rateFromXOF: 0.115 },
+      { code: 'SLE', label: 'SLE — Leone sierra-léonais', flag: '🇸🇱', rateFromXOF: 0.038 },
+      { code: 'LRD', label: 'LRD — Dollar libérien', flag: '🇱🇷', rateFromXOF: 0.315 },
+      { code: 'CVE', label: 'CVE — Escudo cap-verdien', flag: '🇨🇻', rateFromXOF: 0.168 },
+      { code: 'AOA', label: 'AOA — Kwanza angolais', flag: '🇦🇴', rateFromXOF: 1.50 },
+      { code: 'STN', label: 'STN — Dobra santoméen', flag: '🇸🇹', rateFromXOF: 0.037 },
+      { code: 'BIF', label: 'BIF — Franc burundais', flag: '🇧🇮', rateFromXOF: 4.80 },
+      { code: 'DJF', label: 'DJF — Franc djiboutien', flag: '🇩🇯', rateFromXOF: 0.292 },
+      { code: 'SOS', label: 'SOS — Shilling somalien', flag: '🇸🇴', rateFromXOF: 0.94 },
+      { code: 'ERN', label: 'ERN — Nakfa érythréen', flag: '🇪🇷', rateFromXOF: 0.025 },
+      { code: 'SSP', label: 'SSP — Livre sud-soudanaise', flag: '🇸🇸', rateFromXOF: 2.40 },
+      { code: 'MUR', label: 'MUR — Roupie mauricienne', flag: '🇲🇺', rateFromXOF: 0.076 },
+      { code: 'SCR', label: 'SCR — Roupie seychelloise', flag: '🇸🇨', rateFromXOF: 0.022 },
+      { code: 'KMF', label: 'KMF — Franc comorien', flag: '🇰🇲', rateFromXOF: 0.75 },
+      { code: 'NAD', label: 'NAD — Dollar namibien', flag: '🇳🇦', rateFromXOF: 0.030 },
+      { code: 'BWP', label: 'BWP — Pula botswanais', flag: '🇧🇼', rateFromXOF: 0.022 },
+      { code: 'ZMW', label: 'ZMW — Kwacha zambien', flag: '🇿🇲', rateFromXOF: 0.044 },
+      { code: 'ZiG', label: 'ZiG — Or du Zimbabwe', flag: '🇿🇼', rateFromXOF: 0.023 },
+      { code: 'MZN', label: 'MZN — Metical mozambicain', flag: '🇲🇿', rateFromXOF: 0.105 },
+      { code: 'MWK', label: 'MWK — Kwacha malawite', flag: '🇲🇼', rateFromXOF: 2.85 },
+      { code: 'LSL', label: 'LSL — Loti lesothan', flag: '🇱🇸', rateFromXOF: 0.030 },
+      { code: 'SZL', label: 'SZL — Lilangeni swazi', flag: '🇸🇿', rateFromXOF: 0.030 },
+      { code: 'LYD', label: 'LYD — Dinar libyen', flag: '🇱🇾', rateFromXOF: 0.0079 },
+      { code: 'SDG', label: 'SDG — Livre soudanaise', flag: '🇸🇩', rateFromXOF: 0.99 },
+      { code: 'EUR', label: 'EUR — Euro', flag: '🇪🇺', rateFromXOF: 0.001524 },
+      { code: 'USD', label: 'USD — Dollar américain', flag: '🇺🇸', rateFromXOF: 0.00165 },
+      { code: 'GBP', label: 'GBP — Livre sterling', flag: '🇬🇧', rateFromXOF: 0.00130 },
+      { code: 'CAD', label: 'CAD — Dollar canadien', flag: '🇨🇦', rateFromXOF: 0.00228 },
+      { code: 'CNY', label: 'CNY — Yuan chinois', flag: '🇨🇳', rateFromXOF: 0.0119 }
+    ];
+
+    let activeRegionFilter = 'ALL';
+
+    function getCountryByCode(code) {
+      return AFRICAN_COUNTRIES.find(c => c.code === code) || AFRICAN_COUNTRIES[0];
+    }
+
+    function getCurrencyByCode(code) {
+      const found = ELIGIBLE_CURRENCIES.find(curr => curr.code === code);
+      if (found) return found;
+      const country = AFRICAN_COUNTRIES.find(c => c.currency === code);
+      if (country) {
+        return { code: country.currency, label: `${country.currency} — ${country.name}`, flag: country.flag, rateFromXOF: country.rateFromXOF };
+      }
+      return ELIGIBLE_CURRENCIES[0];
+    }
+
+    function convertBetweenCurrencies(amount, fromCode, toCode) {
+      const fromCurr = getCurrencyByCode(fromCode);
+      const toCurr = getCurrencyByCode(toCode);
+      const rate = toCurr.rateFromXOF / fromCurr.rateFromXOF;
+      return { rate, converted: amount * rate, fromCurr, toCurr };
+    }
+
+    function populateCountrySelectors() {
+      const simFrom = document.getElementById('sim-from-country');
+      const simTo = document.getElementById('sim-to-country');
+      const simFromCurr = document.getElementById('sim-from-currency');
+      const simToCurr = document.getElementById('sim-to-currency');
+      const phoneDest = document.getElementById('phone-dest-country');
+      const phoneSendCurr = document.getElementById('phone-send-currency');
+      const phoneReceiveCurr = document.getElementById('phone-receive-currency');
+      const accCountry = document.getElementById('acc-country');
+
+      const buildCountryOptions = (defaultCode) => AFRICAN_COUNTRIES.map(c =>
+        `<option value="${c.code}" ${c.code === defaultCode ? 'selected' : ''}>${c.flag} ${c.name} (${c.currency} • ${c.dial})</option>`
+      ).join('');
+
+      const buildCurrencyOptions = (defaultCode) => ELIGIBLE_CURRENCIES.map(curr =>
+        `<option value="${curr.code}" ${curr.code === defaultCode ? 'selected' : ''}>${curr.flag} ${curr.code} — ${curr.label.split('—')[1]?.trim() || curr.code}</option>`
+      ).join('');
+
+      if (simFrom) simFrom.innerHTML = buildCountryOptions('CI');
+      if (simTo) simTo.innerHTML = buildCountryOptions('GN');
+      if (simFromCurr) simFromCurr.innerHTML = buildCurrencyOptions('FCFA');
+      if (simToCurr) simToCurr.innerHTML = buildCurrencyOptions('GNF');
+      if (phoneDest) phoneDest.innerHTML = buildCountryOptions('GN');
+      if (phoneSendCurr) phoneSendCurr.innerHTML = buildCurrencyOptions('FCFA');
+      if (phoneReceiveCurr) phoneReceiveCurr.innerHTML = buildCurrencyOptions('GNF');
+      if (accCountry) accCountry.innerHTML = buildCountryOptions('CI');
+
+      renderVisualScrollPickers();
+    }
+
+    window.togglePickerViewMode = function () {
+      const nativeBox = document.getElementById('native-scroll-pickers');
+      const visualBox = document.getElementById('visual-scroll-pickers');
+      const btn = document.getElementById('toggle-picker-mode-btn');
+      if (!nativeBox || !visualBox || !btn) return;
+
+      const showingVisual = !visualBox.classList.contains('hidden');
+      if (showingVisual) {
+        visualBox.classList.add('hidden');
+        nativeBox.classList.remove('hidden');
+        btn.textContent = 'Mode liste défilante visuelle';
+      } else {
+        nativeBox.classList.add('hidden');
+        visualBox.classList.remove('hidden');
+        renderVisualScrollPickers();
+        btn.textContent = 'Mode sélecteur classique';
+      }
+    };
+
+    window.pickFromCountryVisual = function (code) {
+      const el = document.getElementById('sim-from-country');
+      if (el) { el.value = code; onSimFromCountryChange(); }
+    };
+    window.pickToCountryVisual = function (code) {
+      const el = document.getElementById('sim-to-country');
+      if (el) { el.value = code; onSimToCountryChange(); }
+    };
+    window.pickFromCurrencyVisual = function (code) {
+      const el = document.getElementById('sim-from-currency');
+      if (el) { el.value = code; calculateTransfer(); }
+    };
+    window.pickToCurrencyVisual = function (code) {
+      const el = document.getElementById('sim-to-currency');
+      if (el) { el.value = code; calculateTransfer(); }
+    };
+
+    function renderVisualScrollPickers() {
+      const fromC = document.getElementById('sim-from-country')?.value || 'CI';
+      const toC = document.getElementById('sim-to-country')?.value || 'GN';
+      const fromCurr = document.getElementById('sim-from-currency')?.value || 'FCFA';
+      const toCurr = document.getElementById('sim-to-currency')?.value || 'GNF';
+
+      const fromCList = document.getElementById('visual-from-country-list');
+      const toCList = document.getElementById('visual-to-country-list');
+      const fromCurrList = document.getElementById('visual-from-currency-list');
+      const toCurrList = document.getElementById('visual-to-currency-list');
+
+      const countryBtn = (c, activeCode, handler) => {
+        const active = c.code === activeCode;
+        return `<button type="button" onclick="${handler}('${c.code}')" class="w-full text-left px-2.5 py-1.5 rounded-xl text-xs flex items-center justify-between transition-colors ${active ? 'bg-emerald-100 text-emerald-950 font-extrabold' : 'text-slate-800 hover:bg-slate-100 font-medium'}">
+          <span>${c.flag} ${c.name}</span>
+          <span class="text-[10px] font-bold ${active ? 'text-emerald-800' : 'text-slate-500'}">${c.currency}</span>
+        </button>`;
+      };
+      const currencyBtn = (curr, activeCode, handler) => {
+        const active = curr.code === activeCode;
+        return `<button type="button" onclick="${handler}('${curr.code}')" class="w-full text-left px-2.5 py-1.5 rounded-xl text-xs flex items-center justify-between transition-colors ${active ? 'bg-emerald-100 text-emerald-950 font-extrabold' : 'text-slate-800 hover:bg-slate-100 font-medium'}">
+          <span>${curr.flag} ${curr.code} — ${curr.label.split('—')[1]?.trim() || curr.code}</span>
+        </button>`;
+      };
+
+      if (fromCList) fromCList.innerHTML = AFRICAN_COUNTRIES.map(c => countryBtn(c, fromC, 'pickFromCountryVisual')).join('');
+      if (toCList) toCList.innerHTML = AFRICAN_COUNTRIES.map(c => countryBtn(c, toC, 'pickToCountryVisual')).join('');
+      if (fromCurrList) fromCurrList.innerHTML = ELIGIBLE_CURRENCIES.map(c => currencyBtn(c, fromCurr, 'pickFromCurrencyVisual')).join('');
+      if (toCurrList) toCurrList.innerHTML = ELIGIBLE_CURRENCIES.map(c => currencyBtn(c, toCurr, 'pickToCurrencyVisual')).join('');
+    }
+
+    window.onSimFromCountryChange = function () {
+      const fromCountry = getCountryByCode(document.getElementById('sim-from-country').value);
+      const fromCurrSelect = document.getElementById('sim-from-currency');
+      if (fromCurrSelect) fromCurrSelect.value = fromCountry.currency;
+      calculateTransfer();
+    };
+
+    window.onSimToCountryChange = function () {
+      const toCountry = getCountryByCode(document.getElementById('sim-to-country').value);
+      const toCurrSelect = document.getElementById('sim-to-currency');
+      if (toCurrSelect) toCurrSelect.value = toCountry.currency;
+      calculateTransfer();
+    };
+
+    window.setCountryRegionFilter = function (region) {
+      activeRegionFilter = region;
+      document.querySelectorAll('.region-btn').forEach(btn => {
+        if (btn.dataset.region === region) {
+          btn.className = 'region-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white transition-colors';
+        } else {
+          btn.className = 'region-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors';
+        }
+      });
+      renderAfricanCountriesGrid();
+    };
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+
+    window.renderAfricanCountriesGrid = function () {
+      const grid = document.getElementById('african-countries-grid');
+      if (!grid) return;
+
+      const rawQuery = (document.getElementById('country-search-input')?.value || '').trim();
+      const query = rawQuery.toLowerCase();
+      const filtered = AFRICAN_COUNTRIES.filter(c => {
+        const matchesRegion = activeRegionFilter === 'ALL' || c.region === activeRegionFilter;
+        const matchesQuery = !query ||
+          c.name.toLowerCase().includes(query) ||
+          c.currency.toLowerCase().includes(query) ||
+          c.dial.includes(query) ||
+          c.region.toLowerCase().includes(query);
+        return matchesRegion && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-10 bg-white rounded-3xl border border-slate-200 text-slate-500 text-sm">
+            Aucun pays trouvé pour « ${escapeHtml(rawQuery)} ». Essayez un autre nom ou indicatif téléphonique.
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(c => `
+        <button type="button" onclick="selectCountryInSimulator('${c.code}')" class="group text-left bg-white hover:bg-emerald-50/70 border border-slate-200/80 hover:border-emerald-400 rounded-2xl p-4 shadow-sm transition-all flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="text-2xl shrink-0">${c.flag}</span>
+            <div class="min-w-0">
+              <div class="text-sm font-extrabold text-slate-900 group-hover:text-emerald-700 truncate">${c.name}</div>
+              <div class="text-[11px] text-slate-500 font-medium">Afrique ${c.region === 'Ouest' ? "de l'Ouest" : c.region === 'Est' ? "de l'Est" : c.region === 'Nord' ? 'du Nord' : c.region} • ${c.dial}</div>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="inline-block px-2 py-0.5 rounded-lg bg-emerald-100/80 text-emerald-800 text-[11px] font-extrabold">${c.currency}</span>
+            <div class="text-[10px] text-emerald-600 font-semibold mt-0.5">Éligible ✓</div>
+          </div>
+        </button>
+      `).join('');
+    };
+
+    window.selectCountryInSimulator = function (code) {
+      const simTo = document.getElementById('sim-to-country');
+      const simToCurr = document.getElementById('sim-to-currency');
+      const simSection = document.getElementById('simulateur');
+      const country = getCountryByCode(code);
+      if (simTo) simTo.value = code;
+      if (simToCurr) simToCurr.value = country.currency;
+      calculateTransfer();
+      if (simSection) simSection.scrollIntoView({ behavior: 'smooth' });
+      showToast(`${country.flag} ${country.name} (${country.currency}) sélectionné comme destination.`, 'success');
+    };
+
+    const FEE_PERCENTAGE = 0.015;
+    const SERVER_URL = '';
+
+    const OFFICIAL_ACCOUNTS = {
+      momo: {
+        label: 'Mobile Money',
+        GN: { country: 'Guinée', flag: '🇬🇳', display: '+224 666 05 31 82' },
+        CI: { country: "Côte d'Ivoire", flag: '🇨🇮', display: '+225 05 00 24 44 13' }
+      },
+      orange: {
+        label: 'Orange Money',
+        GN: { country: 'Guinée', flag: '🇬🇳', display: '+224 621 91 41 89' },
+        CI: { country: "Côte d'Ivoire", flag: '🇨🇮', display: '+225 07 17 11 77 67' }
+      },
+      wave: {
+        label: 'Wave',
+        GN: { country: 'Guinée', flag: '🇬🇳', display: '+224 621 91 41 89' },
+        CI: { country: "Côte d'Ivoire", flag: '🇨🇮', display: '+225 05 00 24 44 13' }
+      }
+    };
+
+    window.copyTextToClipboard = function (text, successMsg = 'Numéro copié dans le presse-papiers !') {
+      const cleanText = text.replace(/\s+/g, '');
+      const tempInput = document.createElement('input');
+      tempInput.value = cleanText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      tempInput.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast(`${successMsg} (${text})`, 'success');
+      } catch (err) {
+        showToast(`Numéro officiel : ${text}`, 'info');
+      }
+      document.body.removeChild(tempInput);
+    };
+
+    window.updatePhoneMerchantAccount = function () {
+      const opEl = document.getElementById('phone-operator');
+      const countryEl = document.getElementById('phone-op-country');
+      const labelEl = document.getElementById('phone-merchant-label');
+      const numEl = document.getElementById('phone-merchant-number');
+      if (!opEl || !countryEl || !labelEl || !numEl) return;
+
+      const opData = OFFICIAL_ACCOUNTS[opEl.value];
+      const account = opData[countryEl.value];
+      labelEl.textContent = `Compte officiel ${opData.label} ${account.flag}`;
+      numEl.textContent = account.display;
+    };
+
+    window.copyPhoneMerchantNumber = function () {
+      const numEl = document.getElementById('phone-merchant-number');
+      if (numEl) copyTextToClipboard(numEl.textContent, 'Compte marchand MOATRANS copié !');
+    };
+
+    window.updateWebMerchantSelector = function () {
+      const opEl = document.getElementById('web-op-select');
+      const countryEl = document.getElementById('web-country-select');
+      const labelEl = document.getElementById('web-selected-op-label');
+      const numEl = document.getElementById('web-selected-op-number');
+      if (!opEl || !countryEl || !labelEl || !numEl) return;
+
+      const opData = OFFICIAL_ACCOUNTS[opEl.value];
+      const account = opData[countryEl.value];
+      labelEl.textContent = `${opData.label} — ${account.country} ${account.flag}`;
+      numEl.textContent = account.display;
+    };
+
+    const appState = {
+      currency: 'FCFA',
+      profile: {
+        name: 'Visiteur',
+        contact: '',
+        password: '',
+        hasPassword: false,
+        type: 'Particulier',
+        custom: false
+      },
+      transfers: [
+        { id: 3, name: 'Transfert vers Conakry', route: "Côte d'Ivoire -> Guinée", amount: 356250, currency: 'GNF', status: 'pending' },
+        { id: 2, name: 'Transfert vers Abidjan', route: "Guinée -> Côte d'Ivoire", amount: 75000, currency: 'FCFA', status: 'done' },
+        { id: 1, name: 'Transfert vers Dakar', route: "Côte d'Ivoire -> Sénégal", amount: 40000, currency: 'FCFA', status: 'done' }
+      ]
+    };
+
+    function formatNumber(num) {
+      return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+
+    function formatConvertedAmount(num) {
+      if (num >= 100) return formatNumber(Math.round(num));
+      return num.toFixed(2).replace('.', ',');
+    }
+
+    function transferItemHtml(t) {
+      const pending = t.status === 'pending';
+      const icon = pending
+        ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
+        : '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
+      return `
+        <div class="flex items-center gap-2.5 py-2.5">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${pending ? 'bg-amber-100 text-amber-600' : 'bg-emerald-100 text-emerald-600'}">${icon}</div>
+          <div class="min-w-0 flex-1">
+            <div class="text-[13px] font-extrabold text-slate-900 truncate">${escapeHtml(t.name)}</div>
+            <div class="text-[11px] text-slate-500 truncate">${escapeHtml(t.route)}</div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-[13px] font-extrabold text-slate-900">${formatNumber(t.amount)} ${escapeHtml(t.currency)}</div>
+            <span class="inline-block mt-0.5 px-1.5 py-0.5 rounded-full text-[9.5px] font-bold ${pending ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}">${pending ? 'En attente de paiement' : 'Terminé'}</span>
+          </div>
+        </div>`;
+    }
+
+    window.togglePasswordField = function (inputId) {
+      const pwdInput = document.getElementById(inputId);
+      if (!pwdInput) return;
+      pwdInput.type = pwdInput.type === 'password' ? 'text' : 'password';
+    };
+
+    function isValidEmailOrPhoneOrUsername(value) {
+      const trimmed = value.trim();
+      const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed);
+      const digitsCount = trimmed.replace(/\D/g, '').length;
+      const isPhone = /^[+\d\s().-]{7,}$/.test(trimmed) && digitsCount >= 7;
+      const isUsername = /^[a-zA-Z0-9._-]{3,}$/.test(trimmed);
+      return isEmail || isPhone || isUsername;
+    }
+
+    function renderProfileHeader() {
+      const nameEl = document.getElementById('app-user-name');
+      const phoneEl = document.getElementById('app-user-phone');
+      const summaryEl = document.getElementById('settings-profile-summary');
+      const nameInput = document.getElementById('profile-name-input');
+      const contactInput = document.getElementById('profile-contact-input');
+      const typeSelect = document.getElementById('profile-type-select');
+
+      if (nameEl) nameEl.textContent = appState.profile.name || 'Visiteur';
+      if (phoneEl) {
+        phoneEl.textContent = appState.profile.custom
+          ? `${appState.profile.type} • ${appState.profile.contact}`
+          : 'Compte démo libre — créez votre profil';
+      }
+      if (summaryEl) {
+        summaryEl.textContent = appState.profile.custom
+          ? `${appState.profile.name} (${appState.profile.type}) — ${appState.profile.contact}`
+          : 'Profil de démonstration — appuyez pour créer le vôtre';
+      }
+      if (nameInput && document.activeElement !== nameInput) {
+        nameInput.value = appState.profile.custom ? appState.profile.name : '';
+      }
+      if (contactInput && document.activeElement !== contactInput) {
+        contactInput.value = appState.profile.contact || '';
+      }
+      if (typeSelect && document.activeElement !== typeSelect) {
+        typeSelect.value = appState.profile.type || 'Particulier';
+      }
+    }
+
+    let pendingAccountDraft = null;
+    let generatedFourDigitOtp = '';
+
+    function generateFourDigitCode() {
+      return String(Math.floor(1000 + Math.random() * 9000));
+    }
+
+    function sendFourDigitOtp(channel, contact) {
+      generatedFourDigitOtp = generateFourDigitCode();
+      const channelLabel = document.getElementById('otp-channel-label');
+      const targetLabel = document.getElementById('otp-target-label');
+      const otpInput = document.getElementById('profile-otp-input');
+      if (channelLabel) channelLabel.textContent = channel;
+      if (targetLabel) targetLabel.textContent = contact;
+      if (otpInput) {
+        otpInput.value = '';
+        otpInput.focus();
+      }
+      // Démonstration locale : affiche le code généré afin de pouvoir le saisir
+      showToast(`Code ${channel} (démo) : ${generatedFourDigitOtp}`, 'info');
+    }
+
+    window.backToAccountStep1 = function () {
+      pendingAccountDraft = null;
+      generatedFourDigitOtp = '';
+      document.getElementById('profile-otp-form')?.classList.add('hidden');
+      document.getElementById('profile-step1-form')?.classList.remove('hidden');
+    };
+
+    window.resendAccountOtpCode = function () {
+      if (!pendingAccountDraft) return;
+      sendFourDigitOtp(pendingAccountDraft.channel, pendingAccountDraft.contact);
+    };
+
+    window.requestAccountOtpCode = function (e) {
+      e.preventDefault();
+      const nameVal = (document.getElementById('profile-name-input')?.value || '').trim();
+      const contactVal = (document.getElementById('profile-contact-input')?.value || '').trim();
+      const passwordVal = document.getElementById('profile-password-input')?.value || '';
+      const typeVal = document.getElementById('profile-type-select')?.value || 'Particulier';
+      const channelVal = document.getElementById('profile-otp-channel')?.value || 'SMS';
+
+      if (!nameVal || !contactVal || !passwordVal) {
+        showToast('Veuillez renseigner votre nom, votre contact et un mot de passe.', 'error');
+        return;
+      }
+      if (!isValidEmailOrPhoneOrUsername(contactVal)) {
+        showToast('Saisissez un e-mail valide ou un numéro de téléphone.', 'error');
+        return;
+      }
+      if (passwordVal.length < 6) {
+        showToast('Le mot de passe doit contenir au moins 6 caractères.', 'error');
+        return;
+      }
+
+      pendingAccountDraft = {
+        name: nameVal,
+        contact: contactVal,
+        password: passwordVal,
+        type: typeVal,
+        channel: channelVal
+      };
+
+      document.getElementById('profile-step1-form')?.classList.add('hidden');
+      document.getElementById('profile-otp-form')?.classList.remove('hidden');
+      sendFourDigitOtp(channelVal, contactVal);
+    };
+
+    window.verifyAccountOtpCode = function (e) {
+      e.preventDefault();
+      const codeVal = (document.getElementById('profile-otp-input')?.value || '').trim();
+
+      if (!/^\d{4}$/.test(codeVal)) {
+        showToast('Saisissez un code à 4 chiffres.', 'error');
+        return;
+      }
+      if (!pendingAccountDraft || codeVal !== generatedFourDigitOtp) {
+        showToast('Code à 4 chiffres incorrect. Réessayez ou renvoyez un code.', 'error');
+        return;
+      }
+
+      appState.profile = {
+        name: pendingAccountDraft.name,
+        contact: pendingAccountDraft.contact,
+        password: pendingAccountDraft.password,
+        hasPassword: true,
+        type: pendingAccountDraft.type,
+        custom: true
+      };
+
+      pendingAccountDraft = null;
+      generatedFourDigitOtp = '';
+
+      const pwdEl = document.getElementById('profile-password-input');
+      const loginIdEl = document.getElementById('login-identifier-input');
+      const loginPwdEl = document.getElementById('login-password-input');
+      if (pwdEl) pwdEl.value = '';
+      if (loginIdEl) loginIdEl.value = appState.profile.contact;
+      if (loginPwdEl) loginPwdEl.value = '';
+
+      backToAccountStep1();
+      renderProfileHeader();
+      switchPhoneTab('login');
+      showToast('Compte validé et créé ! Connectez-vous maintenant.', 'success');
+    };
+
+    window.savePhoneProfile = function (e) {
+      window.requestAccountOtpCode(e);
+    };
+
+    window.handlePhoneLogin = function (e) {
+      e.preventDefault();
+      const identifier = (document.getElementById('login-identifier-input')?.value || '').trim();
+      const password = document.getElementById('login-password-input')?.value || '';
+
+      if (!identifier || !password) {
+        showToast('Veuillez saisir votre identifiant, e-mail ou téléphone et votre mot de passe.', 'error');
+        return;
+      }
+
+      if (appState.profile.custom) {
+        const matchesContact = identifier.toLowerCase() === (appState.profile.contact || '').toLowerCase();
+        const matchesName = identifier.toLowerCase() === (appState.profile.name || '').toLowerCase();
+        if ((!matchesContact && !matchesName) || (appState.profile.password && password !== appState.profile.password)) {
+          showToast('Identifiant ou mot de passe incorrect pour ce compte démo.', 'error');
+          return;
+        }
+      } else {
+        appState.profile = {
+          name: identifier,
+          contact: identifier,
+          password: password,
+          hasPassword: true,
+          type: 'Particulier',
+          custom: true
+        };
+      }
+
+      const loginPwdEl = document.getElementById('login-password-input');
+      if (loginPwdEl) loginPwdEl.value = '';
+
+      renderProfileHeader();
+      switchPhoneTab('home');
+      showToast(`Connexion réussie. Bienvenue ${appState.profile.name} !`, 'success');
+    };
+
+    window.resetPhoneProfile = function () {
+      appState.profile = { name: 'Visiteur', contact: '', password: '', hasPassword: false, type: 'Particulier', custom: false };
+      renderProfileHeader();
+      closePhoneSettings();
+      showToast('Profil de démonstration réinitialisé.', 'info');
+    };
+
+    window.renderPhoneHome = function () {
+      renderProfileHeader();
+      const list = appState.transfers;
+      const pending = list.filter(t => t.status === 'pending').length;
+      const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setText('stat-total', list.length);
+      setText('stat-pending', pending);
+      setText('stat-done', list.length - pending);
+
+      const recent = document.getElementById('phone-transactions-list');
+      if (recent) recent.innerHTML = list.slice(0, 3).map(transferItemHtml).join('');
+      const full = document.getElementById('phone-transfers-full');
+      if (full) full.innerHTML = list.length
+        ? list.map(transferItemHtml).join('')
+        : '<p class="text-xs text-slate-500 text-center py-4">Aucun transfert pour le moment.</p>';
+    };
+
+    window.switchPhoneTab = function (tabName) {
+      const views = ['home', 'profile', 'login', 'send', 'credit', 'transfers', 'support'];
+      views.forEach(v => {
+        const view = document.getElementById(`phone-view-${v}`);
+        if (view) view.classList.add('hidden');
+        const navBtn = document.getElementById(`nav-tab-${v}`);
+        if (navBtn) {
+          navBtn.classList.remove('bg-[#dcefeb]', 'text-[#0e6e4e]');
+        }
+      });
+      const target = document.getElementById(`phone-view-${tabName}`);
+      if (target) target.classList.remove('hidden');
+      const activeNav = document.getElementById(`nav-tab-${tabName}`);
+      if (activeNav) activeNav.classList.add('bg-[#dcefeb]', 'text-[#0e6e4e]');
+      if (tabName === 'send') updatePhoneSendFee();
+      if (tabName === 'profile') {
+        renderProfileHeader();
+        backToAccountStep1();
+      }
+      document.getElementById('phone-fab')?.classList.toggle('hidden', tabName === 'send' || tabName === 'support' || tabName === 'profile' || tabName === 'login');
+      closePhoneSettings();
+    };
+
+    window.openPhoneSettings = function () {
+      renderProfileHeader();
+      document.getElementById('phone-settings')?.classList.remove('hidden');
+    };
+    window.closePhoneSettings = function () {
+      document.getElementById('phone-settings')?.classList.add('hidden');
+    };
+    window.phoneSettingsItem = function (label) {
+      showToast(`« ${label} » sera disponible dans la version complète de l'application (démo).`, 'info');
+    };
+
+    window.phoneSendCurrChanged = function () {
+      const el = document.getElementById('phone-send-currency');
+      if (el) el.dataset.userSelected = 'true';
+      updatePhoneSendFee();
+    };
+
+    window.setPhoneQuickAmount = function (val) {
+      const input = document.getElementById('phone-send-amount');
+      if (input) { input.value = val; input.focus(); updatePhoneSendFee(); }
+    };
+
+    window.setSimQuickAmount = function (val) {
+      const input = document.getElementById('sim-amount');
+      if (input) { input.value = val; input.focus(); calculateTransfer(); }
+    };
+
+    window.updatePhoneDestInfo = function () {
+      const destSelect = document.getElementById('phone-dest-country');
+      const receiveCurrSelect = document.getElementById('phone-receive-currency');
+      if (!destSelect) return;
+
+      const destCountry = getCountryByCode(destSelect.value);
+      if (receiveCurrSelect) receiveCurrSelect.value = destCountry.currency;
+      updatePhoneSendFee();
+    };
+
+    window.updatePhoneSendFee = function () {
+      const input = document.getElementById('phone-send-amount');
+      const feeEl = document.getElementById('phone-send-fee');
+      const totalEl = document.getElementById('phone-send-total');
+      const receivedEl = document.getElementById('phone-send-received');
+      const rateEl = document.getElementById('phone-send-rate');
+      const sendLabel = document.getElementById('send-currency-label');
+      const sendCurrCode = document.getElementById('phone-send-currency')?.value || appState.currency;
+      const receiveCurrCode = document.getElementById('phone-receive-currency')?.value || 'GNF';
+
+      if (sendLabel) sendLabel.textContent = sendCurrCode;
+
+      const val = Math.max(0, parseFloat(input?.value) || 0);
+      const fee = val * FEE_PERCENTAGE;
+      const total = val + fee;
+      const conv = convertBetweenCurrencies(val, sendCurrCode, receiveCurrCode);
+
+      if (feeEl) feeEl.textContent = `${formatConvertedAmount(fee)} ${sendCurrCode}`;
+      if (totalEl) totalEl.textContent = `${formatConvertedAmount(total)} ${sendCurrCode}`;
+      if (receivedEl) receivedEl.textContent = `${formatConvertedAmount(conv.converted)} ${receiveCurrCode}`;
+      if (rateEl) {
+        if (sendCurrCode === receiveCurrCode) {
+          rateEl.textContent = `1 ${sendCurrCode} = 1 ${receiveCurrCode}`;
+        } else {
+          rateEl.textContent = conv.rate >= 1
+            ? `1 ${sendCurrCode} = ${conv.rate.toFixed(2).replace('.', ',')} ${receiveCurrCode}`
+            : `1 ${receiveCurrCode} = ${(1 / conv.rate).toFixed(2).replace('.', ',')} ${sendCurrCode}`;
+        }
+      }
+    };
+
+    window.executePhoneTransfer = function () {
+      const amount = parseFloat(document.getElementById('phone-send-amount').value) || 0;
+      const recipient = (document.getElementById('phone-recipient').value || '').trim() || 'Bénéficiaire';
+      const destCode = document.getElementById('phone-dest-country')?.value || 'GN';
+      const destCountry = getCountryByCode(destCode);
+      const sendCurrCode = document.getElementById('phone-send-currency')?.value || appState.currency;
+      const receiveCurrCode = document.getElementById('phone-receive-currency')?.value || destCountry.currency;
+      const opKey = document.getElementById('phone-operator').value;
+      const countryKey = document.getElementById('phone-op-country').value;
+      const opInfo = OFFICIAL_ACCOUNTS[opKey];
+      const merchant = opInfo[countryKey];
+
+      if (amount <= 0) {
+        showToast('Veuillez saisir un montant valide.', 'error');
+        return;
+      }
+
+      const conv = convertBetweenCurrencies(amount, sendCurrCode, receiveCurrCode);
+
+      appState.transfers.unshift({
+        id: Date.now(),
+        name: recipient,
+        route: `${merchant.country} -> ${destCountry.name}`,
+        amount: Math.round(conv.converted),
+        currency: receiveCurrCode,
+        status: 'pending'
+      });
+
+      renderPhoneHome();
+      switchPhoneTab('home');
+      showToast(`Démo : transfert créé « En attente de paiement ». Versez ${formatConvertedAmount(amount * (1 + FEE_PERCENTAGE))} ${sendCurrCode} sur le compte ${opInfo.label} ${merchant.display}.`, 'success');
+    };
+
+    window.payQuickBill = function (billName, amountFCFA) {
+      appState.transfers.unshift({
+        id: Date.now(),
+        name: billName,
+        route: 'Crédit & factures',
+        amount: amountFCFA,
+        currency: 'FCFA',
+        status: 'pending'
+      });
+      renderPhoneHome();
+      switchPhoneTab('home');
+      showToast(`Démo : ${billName} (${formatNumber(amountFCFA)} FCFA) ajouté, en attente de paiement.`, 'success');
+    };
+
+    window.calculateTransfer = function () {
+      const fromSelect = document.getElementById('sim-from-country');
+      const toSelect = document.getElementById('sim-to-country');
+      const fromCurrSelect = document.getElementById('sim-from-currency');
+      const toCurrSelect = document.getElementById('sim-to-currency');
+      const amountInput = document.getElementById('sim-amount');
+
+      const fromCountry = getCountryByCode(fromSelect.value);
+      const toCountry = getCountryByCode(toSelect.value);
+      const fromCurrency = fromCurrSelect?.value || fromCountry.currency;
+      const toCurrency = toCurrSelect?.value || toCountry.currency;
+      const amount = Math.max(0, parseFloat(amountInput.value) || 0);
+
+      const fromCountryBadge = document.getElementById('sim-from-country-active');
+      const toCountryBadge = document.getElementById('sim-to-country-active');
+      const fromCurrBadge = document.getElementById('sim-from-curr-active');
+      const toCurrBadge = document.getElementById('sim-to-curr-active');
+      if (fromCountryBadge) fromCountryBadge.textContent = `${fromCountry.flag} ${fromCountry.name}`;
+      if (toCountryBadge) toCountryBadge.textContent = `${toCountry.flag} ${toCountry.name}`;
+      if (fromCurrBadge) fromCurrBadge.textContent = fromCurrency;
+      if (toCurrBadge) toCurrBadge.textContent = toCurrency;
+
+      const fee = amount * FEE_PERCENTAGE;
+      const totalDebit = amount + fee;
+      const conv = convertBetweenCurrencies(amount, fromCurrency, toCurrency);
+      const rate = conv.rate;
+
+      let rateText = '';
+      if (fromCurrency === toCurrency) {
+        rateText = `1 ${fromCurrency} = 1 ${toCurrency} (parité directe)`;
+      } else if (rate >= 1) {
+        rateText = `1 ${fromCurrency} = ${rate.toFixed(2).replace('.', ',')} ${toCurrency}`;
+      } else {
+        rateText = `1 ${toCurrency} = ${(1 / rate).toFixed(2).replace('.', ',')} ${fromCurrency}`;
+      }
+
+      document.getElementById('sim-from-badge').textContent = `${conv.fromCurr.flag} ${fromCurrency}`;
+      document.getElementById('sim-to-badge').textContent = `${conv.toCurr.flag} ${toCurrency}`;
+      document.getElementById('sim-fee').textContent = `${formatConvertedAmount(fee)} ${fromCurrency}`;
+      document.getElementById('sim-total-debit').textContent = `${formatConvertedAmount(totalDebit)} ${fromCurrency}`;
+      document.getElementById('sim-rate').textContent = rateText;
+
+      const receivedLabel = document.getElementById('sim-received-label');
+      if (receivedLabel) {
+        receivedLabel.textContent = `Montant net estimé en ${toCountry.flag} ${toCountry.name}`;
+      }
+      document.getElementById('sim-received').textContent = `${formatConvertedAmount(conv.converted)} ${toCurrency}`;
+
+      renderVisualScrollPickers();
+    };
+
+    window.triggerSimulationAction = function () {
+      const fromCountry = getCountryByCode(document.getElementById('sim-from-country').value);
+      const toCountry = getCountryByCode(document.getElementById('sim-to-country').value);
+      const fromCurrency = document.getElementById('sim-from-currency')?.value || fromCountry.currency;
+      const toCurrency = document.getElementById('sim-to-currency')?.value || toCountry.currency;
+      const receivedText = document.getElementById('sim-received').textContent;
+      showToast(`Simulation ${fromCurrency} → ${toCurrency} (${toCountry.flag} ${toCountry.name}) : ${receivedText} (frais 1,5 %).`, 'success');
+      openAccountModal();
+    };
+
+    window.toggleMobileMenu = function () {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    };
+
+    window.toggleWhatsAppMenu = function () {
+      document.getElementById('whatsapp-float-menu').classList.toggle('hidden');
+    };
+
+    window.openAccountModal = function (type = 'Particulier') {
+      const modal = document.getElementById('action-modal');
+      document.getElementById('modal-content-account').classList.remove('hidden');
+      document.getElementById('modal-content-download').classList.add('hidden');
+      document.getElementById('modal-title').textContent = type === 'Marchand'
+        ? 'Ouvrir un compte Marchand'
+        : 'Ouvrir un compte MOATRANS';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      onAccCountryChange();
+      applyAccountTexts();
+    };
+
+    window.openDownloadModal = function (platform = '') {
+      const modal = document.getElementById('action-modal');
+      document.getElementById('modal-content-account').classList.add('hidden');
+      document.getElementById('modal-content-download').classList.remove('hidden');
+      document.getElementById('download-modal-title').textContent = platform
+        ? `MOATRANS sur ${platform} : bientôt disponible`
+        : "Télécharger l'application MOATRANS";
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeModal = function () {
+      const modal = document.getElementById('action-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.onAccCountryChange = function () {
+      const country = getCountryByCode(document.getElementById('acc-country').value);
+      const phoneEl = document.getElementById('acc-phone');
+      const digitsOnly = phoneEl.value.replace(/^\+\d+\s*/, '').trim();
+      phoneEl.value = `${country.dial} ${digitsOnly}`;
+      phoneEl.placeholder = `${country.dial} 00 00 00 00`;
+    };
+
+    function applyAccountTexts() {
+      const intro = document.getElementById('acc-intro');
+      const note = document.getElementById('acc-note');
+      if (SERVER_URL) {
+        if (intro) intro.textContent = "Remplissez ce formulaire et cliquez sur « Valider » : votre demande est enregistrée et notre équipe vous contacte pour ouvrir votre compte.";
+        if (note) note.textContent = "Vos informations sont transmises uniquement à l'équipe MOATRANS.";
+      }
+    }
+
+    function sendAccountViaWhatsApp(data) {
+      const lines = [
+        'Bonjour MOATRANS, je souhaite ouvrir un compte.',
+        `Nom : ${data.name}`,
+        `Téléphone : ${data.phone}`,
+        `Pays : ${data.country}`,
+        `Type de compte : ${data.type}`
+      ];
+      if (data.amount && data.fromCurrency && data.toCurrency) {
+        lines.push(`Transfert envisagé : ${data.amount} ${data.fromCurrency} → ${data.toCurrency}`);
+      }
+      const waNumber = data.countryCode === 'CI' ? '2250500244413' : '224666053182';
+      const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+      closeModal();
+      window.open(url, '_blank', 'noopener');
+      showToast('Votre demande est prête dans WhatsApp : envoyez le message pour la valider.', 'success');
+    }
+
+    window.handleAccountSubmit = async function (e) {
+      e.preventDefault();
+      const form = e.target;
+      const name = document.getElementById('acc-name').value.trim();
+      const phone = document.getElementById('acc-phone').value.trim();
+      const country = getCountryByCode(document.getElementById('acc-country').value);
+      const type = document.getElementById('acc-type').value;
+
+      const nationalDigits = phone.replace(/^\+\d+/, '').replace(/\D/g, '');
+      if (nationalDigits.length < 8) {
+        showToast("Numéro incomplet : saisissez votre numéro après l'indicatif.", 'error');
+        return;
+      }
+
+      const data = {
+        name,
+        phone,
+        country: country.name,
+        countryCode: country.code,
+        type,
+        amount: document.getElementById('sim-amount')?.value || '',
+        fromCurrency: document.getElementById('sim-from-currency')?.value || '',
+        toCurrency: document.getElementById('sim-to-currency')?.value || '',
+        website: document.getElementById('acc-website')?.value || ''
+      };
+
+      if (!SERVER_URL) {
+        sendAccountViaWhatsApp(data);
+        return;
+      }
+
+      const btn = form.querySelector('button[type="submit"]');
+      const label = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Envoi en cours...'; }
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
+      try {
+        const res = await fetch(SERVER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(data),
+          signal: controller.signal
+        });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || 'Erreur serveur');
+
+        closeModal();
+        form.reset();
+        document.getElementById('acc-country').value = 'CI';
+        showToast('Demande enregistrée ✓ Notre équipe vous contactera très bientôt.', 'success');
+      } catch (err) {
+        showToast("Envoi impossible pour le moment. Réessayez, ou contactez-nous sur WhatsApp.", 'error');
+      } finally {
+        clearTimeout(timer);
+        if (btn) { btn.disabled = false; btn.textContent = label; }
+      }
+    };
+
+    window.showToast = function (message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+
+      const colors = {
+        success: 'bg-slate-900 text-white border-emerald-500',
+        error: 'bg-red-950 text-white border-red-500',
+        info: 'bg-slate-800 text-white border-teal-400'
+      };
+      const dotColors = {
+        success: 'bg-emerald-400',
+        error: 'bg-red-400',
+        info: 'bg-teal-400'
+      };
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border-l-4 shadow-xl text-xs sm:text-sm font-medium transition-all duration-300 max-w-sm ${colors[type] || colors.success}`;
+
+      const dot = document.createElement('span');
+      dot.className = `w-2.5 h-2.5 rounded-full shrink-0 ${dotColors[type] || dotColors.success}`;
+      const text = document.createElement('span');
+      text.textContent = message;
+      toast.appendChild(dot);
+      toast.appendChild(text);
+
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      populateCountrySelectors();
+      renderAfricanCountriesGrid();
+      renderPhoneHome();
+      updatePhoneSendFee();
+      calculateTransfer();
+      updatePhoneMerchantAccount();
+      updateWebMerchantSelector();
+
+      const phoneAmountInput = document.getElementById('phone-send-amount');
+      if (phoneAmountInput) phoneAmountInput.addEventListener('input', updatePhoneSendFee);
+    });
+  </script>
+</body>
+</html>
